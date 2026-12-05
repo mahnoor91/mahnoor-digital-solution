@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Mahnoor Digital Solution</title>
+  <script>
+    // GitHub Pages SPA fallback: redirect any unknown path to the app with the path preserved
+    (function() {
+      var path = window.location.pathname + window.location.search + window.location.hash;
+      var base = '/Mahnoor-Digital-Solution-';
+      var rel = path.startsWith(base) ? path.slice(base.length) : path;
+      sessionStorage.setItem('spa-redirect', rel);
+      window.location.replace(base + '/');
+    })();
+  </script>
+</head>
+<body>Redirecting...</body>
+</html>
