@@ -7,3 +7,6 @@ coverage/
 .env*
 !.env.example
 .sessions.json
+
+# Local Netlify folder
+.netlify
