@@ -1,4 +1,5 @@
 import React from 'react';
+import { PageHero } from '../components/PageHero';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -54,44 +55,7 @@ export const AboutPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white text-[#172222]">
-      {/* Page Hero Header */}
-      <section className="bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
-          {/* Breadcrumbs / Tag */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <Link to="/" className="hover:text-[#60A5FA] transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-[#60A5FA]">About Me</span>
-          </div>
-
-          <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
-            Passionate About Crafting High-Impact Digital Experiences for Modern Businesses.
-          </h1>
-
-          <p className="text-base sm:text-xl text-white/85 max-w-2xl font-normal leading-relaxed mb-8">
-            Get to know the consultant, methodology, and philosophy behind Mahnoor Digital Solution.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-sm px-6 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
-            >
-              <span>Work With Me</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-3.5 rounded-full border border-white/20 transition-colors"
-            >
-              <span>Explore My Services</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageHero eyebrow="About MDS" title="A thoughtful digital partner for growing businesses." description="Mahnoor Digital Solution brings together clear strategy, considered design and reliable website development to help businesses present themselves with confidence." image={ASSETS.workspaceAbout} imageAlt="Creative digital workspace" secondaryLabel="Explore Services" secondaryTo="/services" />
 
       {/* Professional Introduction & Background */}
       <section className="py-24 bg-white">
@@ -292,33 +256,6 @@ export const AboutPage: React.FC = () => {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Teaser Box for Skills & Tools */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#F3F6FB] rounded-3xl p-8 sm:p-12 border border-[#1769E0]/20 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
-                <Terminal className="w-4 h-4 text-[#60A5FA]" />
-                <span>Toolbox & Technical Proficiency</span>
-              </div>
-              <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#06142E] mb-3">
-                Curious About the Exact Tools & Technologies I Use?
-              </h3>
-              <p className="text-sm sm:text-base text-[#526060] leading-relaxed">
-                Explore my full toolkit including WordPress, Elementor Pro, Canva Pro, Hostinger, plus smart AI workflows using Claude, ChatGPT, ElevenLabs, and Gemini.
-              </p>
-            </div>
-            <Link
-              to="/skills"
-              className="inline-flex items-center gap-2 bg-[#0B2D66] hover:bg-[#06142E] text-white font-bold text-sm px-7 py-4 rounded-full transition-transform hover:-translate-y-0.5 shrink-0 shadow-md"
-            >
-              <span>View Skills & Tools Page</span>
-              <ArrowRight className="w-4 h-4 text-[#60A5FA]" />
-            </Link>
           </div>
         </div>
       </section>

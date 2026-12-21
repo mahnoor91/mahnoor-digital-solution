@@ -178,12 +178,6 @@ export const HomePage: React.FC = () => {
                   <ArrowRight className="w-4 h-4 text-[#60A5FA]" />
                 </Link>
 
-                <Link
-                  to="/skills"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-[#F3F6FB] text-[#0B2D66] border border-[#1769E0]/30 font-semibold text-sm px-6 py-3 rounded-full transition-all duration-150"
-                >
-                  <span>View Skills & Tools</span>
-                </Link>
               </div>
             </div>
           </div>

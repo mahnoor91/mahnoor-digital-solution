@@ -24,8 +24,6 @@ export const Footer: React.FC = () => {
     { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'Portfolio', path: '/portfolio' },
-    { name: 'Skills & Tools', path: '/skills' },
-    { name: 'Client Request', path: '/client-request' },
     { name: 'Contact', path: '/contact' },
   ];
 

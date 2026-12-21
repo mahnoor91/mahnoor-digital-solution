@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { PageHero } from '../components/PageHero';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Mail,
@@ -12,7 +13,7 @@ import {
   ArrowRight,
   ShieldCheck,
 } from 'lucide-react';
-import { SITE_CONFIG, SERVICES } from '../config/portfolioData';
+import { SITE_CONFIG, SERVICES, ASSETS } from '../config/portfolioData';
 import { buildWhatsAppUrl } from '../config/portfolioData';
 import { ContactFormData } from '../types';
 import { usePageSEO } from '../hooks/usePageSEO';
@@ -86,33 +87,33 @@ export const ContactPage: React.FC = () => {
     setErrorMessage('');
 
     if (!formData.name.trim()) {
-      setErrorMessage('Client کا نام درج کرنا لازمی ہے۔ (Client name is mandatory)');
+      setErrorMessage('Please enter your name.');
       return;
     }
     if (!formData.email.trim() || !formData.email.includes('@')) {
-      setErrorMessage('صحیح Email ایڈریس درج کرنا لازمی ہے۔ (Valid email is mandatory)');
+      setErrorMessage('Please enter a valid email address.');
       return;
     }
     if (!formData.phone.trim() || formData.phone.trim().length < 6) {
-      setErrorMessage('فون / WhatsApp نمبر درج کرنا لازمی ہے۔ (Phone / WhatsApp number is mandatory)');
+      setErrorMessage('Please enter your phone or WhatsApp number.');
       return;
     }
     if (!formData.phone.trim().startsWith('+')) {
       setErrorMessage(
-        'براہ کرم Country Code شامل کریں، جیسے +971501234567 یا +14155551234۔ (Please include your country code, e.g. +971501234567 or +14155551234 — a local number alone cannot be used for international clients.)'
+        'Please include your country code, for example +971501234567 or +14155551234.'
       );
       return;
     }
     if (!formData.projectType.trim()) {
-      setErrorMessage('سروس کا انتخاب لازمی ہے۔ (Service selection is mandatory)');
+      setErrorMessage('Please select a service.');
       return;
     }
     if (!formData.preferredDateTime.trim()) {
-      setErrorMessage('رابطہ اور مشاورت کی تاریخ اور وقت لازمی ہے۔ (Date & time is mandatory)');
+      setErrorMessage('Please select a preferred date and time.');
       return;
     }
     if (!formData.message.trim() || formData.message.trim().length < 10) {
-      setErrorMessage('پروجیکٹ کی تفصیل / میسج درج کرنا لازمی ہے (کم از کم 10 حروف)۔');
+      setErrorMessage('Please add a project message of at least 10 characters.');
       return;
     }
 
@@ -162,27 +163,7 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white text-[#172222]">
-      {/* Page Hero Header */}
-      <section className="bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <Link to="/" className="hover:text-[#60A5FA] transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-[#60A5FA]">Contact & Consultation</span>
-          </div>
-
-          <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
-            Let's Start Building Your Digital Presence Today.
-          </h1>
-
-          <p className="text-base sm:text-xl text-white/85 max-w-2xl font-normal leading-relaxed mb-4">
-            Have a project in mind, need a quick question answered, or want a custom quotation? Fill out the brief below and I’ll review your inquiry and reply with the next steps.
-          </p>
-        </div>
-      </section>
+      <PageHero eyebrow="Get in Touch" title="Have a project in mind? Let's talk." description="Tell us what you are building, improving or launching. Share a few details and we will get back to you to discuss the next step." image={ASSETS.workspaceAbout} imageAlt="Creative digital workspace" secondaryLabel="View Portfolio" secondaryTo="/portfolio" />
 
       {/* Main Contact Grid */}
       <section className="py-20 bg-white">
@@ -403,7 +384,7 @@ export const ContactPage: React.FC = () => {
                       {/* Name */}
                       <div>
                         <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
-                          Client کا نام (Your Name) <span className="text-red-500">* لازمی</span>
+                          Your Name <span className="text-red-500">* Required</span>
                         </label>
                         <input
                           type="text"
@@ -418,7 +399,7 @@ export const ContactPage: React.FC = () => {
                       {/* Email */}
                       <div>
                         <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
-                          Email ایڈریس (Email Address) <span className="text-red-500">* لازمی</span>
+                          Email Address <span className="text-red-500">* Required</span>
                         </label>
                         <input
                           type="email"
@@ -435,7 +416,7 @@ export const ContactPage: React.FC = () => {
                       {/* Phone / WhatsApp */}
                       <div>
                         <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
-                          فون / WhatsApp نمبر (with Country Code) <span className="text-red-500">* لازمی</span>
+                          Phone / WhatsApp Number (with Country Code) <span className="text-red-500">* Required</span>
                         </label>
                         <input
                           type="tel"
@@ -448,14 +429,14 @@ export const ContactPage: React.FC = () => {
                           className="w-full px-4 py-3 rounded-2xl bg-white border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0]"
                         />
                         <p className="mt-1 text-[10px] text-[#06142E]/60">
-                          Country code required — we work with international clients. (+ کے ساتھ country code لازمی ہے)
+                          Country code required — we work with international clients. (Include your country code)
                         </p>
                       </div>
 
                       {/* Date & Time */}
                       <div>
                         <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
-                          تاریخ اور وقت (Preferred Date & Time) <span className="text-red-500">* لازمی</span>
+                          Preferred Date & Time <span className="text-red-500">* Required</span>
                         </label>
                         <input
                           type="datetime-local"
@@ -471,7 +452,7 @@ export const ContactPage: React.FC = () => {
                       {/* Service of Interest */}
                       <div>
                         <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
-                          منتخب کردہ سروس: Client interested in <span className="text-red-500">* لازمی</span>
+                          Selected Service: Client interested in <span className="text-red-500">* Required</span>
                         </label>
                         <select
                           required
@@ -531,7 +512,7 @@ export const ContactPage: React.FC = () => {
                     {/* Message / Project Details */}
                     <div>
                       <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
-                        میسج / پروجیکٹ کی تفصیل (Project Details & Requirements) <span className="text-red-500">* لازمی</span>
+                        Project Details & Requirements <span className="text-red-500">* Required</span>
                       </label>
                       <textarea
                         required

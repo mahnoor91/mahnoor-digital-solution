@@ -41,3 +41,13 @@
 .organic-card-shadow-hover:hover {
   box-shadow: 0 20px 40px -15px rgba(6, 73, 70, 0.16), 0 8px 16px -4px rgba(6, 73, 70, 0.08);
 }
+
+
+@keyframes mds-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hero-image-float { animation: mds-float 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-float { animation: none; }
+}

@@ -132,7 +132,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
                 referrerPolicy="no-referrer"
                 loading="eager"
                 fetchPriority="high"
-                className="w-full h-[400px] sm:h-[480px] object-cover object-center transform hover:scale-102 transition-transform duration-700"
+                className="w-full h-[400px] sm:h-[480px] object-cover object-center hero-image-float transform hover:scale-102 transition-transform duration-700"
               />
 
               {/* Bottom Subtle Overlay Gradient */}

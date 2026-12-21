@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { PageHero } from '../components/PageHero';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Sparkles,
@@ -24,7 +25,7 @@ import {
   Briefcase,
   Layers,
 } from 'lucide-react';
-import { SERVICES } from '../config/portfolioData';
+import { SERVICES, ASSETS } from '../config/portfolioData';
 import { ServiceItem } from '../types';
 import { CTASection } from '../components/CTASection';
 import { usePageSEO } from '../hooks/usePageSEO';
@@ -118,43 +119,7 @@ export const ServicesPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white text-[#172222]">
-      {/* Page Hero Header */}
-      <section className="bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <Link to="/" className="hover:text-[#60A5FA] transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-[#60A5FA]">Digital Services</span>
-          </div>
-
-          <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
-            18 Specialized Digital Services Designed to Elevate Your Brand.
-          </h1>
-
-          <p className="text-base sm:text-xl text-white/85 max-w-2xl font-normal leading-relaxed mb-8">
-            Every service is tailored with transparent deliverables, clean engineering, bespoke design, and ongoing client independence.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-sm px-7 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
-            >
-              <span>Request a Custom Quote</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/portfolio"
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-7 py-3.5 rounded-full border border-white/20 transition-colors"
-            >
-              <span>View Past Work</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageHero eyebrow="What We Do" title="Digital services built around your business goals." description="From polished business websites to purposeful brand and content design, every project starts with your audience and objectives." image={ASSETS.websiteShowcase} imageAlt="Digital website design showcase" secondaryLabel="View Portfolio" secondaryTo="/portfolio" />
 
       {/* Services Directory Section */}
       <section className="py-20 bg-white" id="service-directory">

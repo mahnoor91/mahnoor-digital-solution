@@ -25,7 +25,7 @@ export const StickyMobileCTABar: React.FC = () => {
         WhatsApp Now
       </a>
       <Link
-        to="/client-request"
+        to="/contact"
         className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-[#06142E] text-white font-bold text-xs uppercase tracking-wide active:bg-[#022826]"
       >
         <Send className="w-4 h-4" />

@@ -8,9 +8,7 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { PortfolioPage } from './pages/PortfolioPage';
-import { SkillsPage } from './pages/SkillsPage';
 import { ContactPage } from './pages/ContactPage';
-import { ClientRequestPage } from './pages/ClientRequestPage';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { StickyMobileCTABar } from './components/StickyMobileCTABar';
 
@@ -37,10 +35,10 @@ function AppLayout() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
-          <Route path="/skills" element={<SkillsPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/client-request" element={<ClientRequestPage />} />
-          <Route path="/client-action" element={<ClientRequestPage />} />
+          <Route path="/skills" element={<Navigate to="/services" replace />} />
+          <Route path="/client-request" element={<Navigate to="/contact" replace />} />
+          <Route path="/client-action" element={<Navigate to="/contact" replace />} />
 
 
           {/* Fallback */}
