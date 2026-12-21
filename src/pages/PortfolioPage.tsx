@@ -117,17 +117,17 @@ export const PortfolioPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-[#172222]">
       {/* Page Hero Header */}
-      <section className="bg-gradient-to-b from-[#033B39] via-[#064946] to-[#075B57] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#F5A623]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#0B706A]/30 rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
+        <div className="absolute top-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <Link to="/" className="hover:text-[#F5A623] transition-colors">
+            <Link to="/" className="hover:text-[#60A5FA] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-[#F5A623]">Portfolio</span>
+            <span className="text-[#60A5FA]">Portfolio</span>
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
@@ -141,7 +141,7 @@ export const PortfolioPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#F5A623] hover:bg-[#e0951b] text-[#172222] font-bold text-sm px-7 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
+              className="inline-flex items-center gap-2 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-sm px-7 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
             >
               <span>Commission Your Project</span>
               <ArrowRight className="w-4 h-4" />
@@ -163,8 +163,8 @@ export const PortfolioPage: React.FC = () => {
           <div className="mb-8">
             <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#064946] flex items-center gap-1.5">
-                  <Filter className="w-3.5 h-3.5 text-[#F5A623]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0B2D66] flex items-center gap-1.5">
+                  <Filter className="w-3.5 h-3.5 text-[#60A5FA]" />
                   <span>Filter by Discipline</span>
                 </span>
                 <p className="text-xs text-[#526060] mt-0.5">
@@ -176,9 +176,9 @@ export const PortfolioPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#064946] hover:text-[#033B39] bg-[#F4F9F8] border border-[#0B706A]/20 hover:border-[#0B706A]/40 px-3.5 py-1.5 rounded-full transition-all"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2D66] hover:text-[#06142E] bg-[#F3F6FB] border border-[#1769E0]/20 hover:border-[#1769E0]/40 px-3.5 py-1.5 rounded-full transition-all"
                 >
-                  <RotateCcw className="w-3 h-3 text-[#F5A623]" />
+                  <RotateCcw className="w-3 h-3 text-[#60A5FA]" />
                   <span>Reset All Filters</span>
                 </button>
               )}
@@ -198,19 +198,19 @@ export const PortfolioPage: React.FC = () => {
                     onClick={() => setSelectedCategory(cat.key)}
                     className={`p-4 rounded-2xl text-left transition-all duration-200 border flex flex-col justify-between ${
                       isSelected
-                        ? 'bg-[#064946] text-white border-[#064946] shadow-lg -translate-y-0.5'
-                        : 'bg-[#F8FBFA] text-[#172222] border-[#0B706A]/15 hover:border-[#0B706A]/40 hover:bg-[#F0F7F6]'
+                        ? 'bg-[#0B2D66] text-white border-[#0B2D66] shadow-lg -translate-y-0.5'
+                        : 'bg-[#F8FBFA] text-[#172222] border-[#1769E0]/15 hover:border-[#1769E0]/40 hover:bg-[#F0F7F6]'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className={`text-sm font-bold ${isSelected ? 'text-white' : 'text-[#033B39]'}`}>
+                      <span className={`text-sm font-bold ${isSelected ? 'text-white' : 'text-[#06142E]'}`}>
                         {cat.label}
                       </span>
                       <span
                         className={`text-xs font-bold px-2 py-0.5 rounded-full tabular-nums ${
                           isSelected
-                            ? 'bg-[#F5A623] text-[#172222]'
-                            : 'bg-white border border-[#0B706A]/20 text-[#064946]'
+                            ? 'bg-[#60A5FA] text-[#172222]'
+                            : 'bg-white border border-[#1769E0]/20 text-[#0B2D66]'
                         }`}
                       >
                         {count}
@@ -230,7 +230,7 @@ export const PortfolioPage: React.FC = () => {
           </div>
 
           {/* 2. Secondary Toolbar: Search, Tool Filter, and Sort */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FBFA] border border-[#0B706A]/15 mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FBFA] border border-[#1769E0]/15 mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             {/* Search Input */}
             <div className="relative flex-1 min-w-[240px]">
               <Search className="w-4 h-4 text-[#526060] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -240,7 +240,7 @@ export const PortfolioPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search projects (e.g., Elementor, Real Estate, WooCommerce, SEO)..."
-                className="w-full pl-10 pr-9 py-2.5 bg-white rounded-xl border border-[#0B706A]/20 focus:border-[#064946] focus:ring-2 focus:ring-[#064946]/10 text-xs sm:text-sm text-[#172222] placeholder-[#526060]/70 outline-none transition-all"
+                className="w-full pl-10 pr-9 py-2.5 bg-white rounded-xl border border-[#1769E0]/20 focus:border-[#0B2D66] focus:ring-2 focus:ring-[#0B2D66]/10 text-xs sm:text-sm text-[#172222] placeholder-[#526060]/70 outline-none transition-all"
               />
               {searchQuery && (
                 <button
@@ -262,7 +262,7 @@ export const PortfolioPage: React.FC = () => {
                   id="portfolio-tool-filter"
                   value={selectedTool}
                   onChange={(e) => setSelectedTool(e.target.value)}
-                  className="bg-white border border-[#0B706A]/20 rounded-xl px-3 py-2 text-xs font-semibold text-[#064946] outline-none focus:border-[#064946] w-full sm:w-auto cursor-pointer"
+                  className="bg-white border border-[#1769E0]/20 rounded-xl px-3 py-2 text-xs font-semibold text-[#0B2D66] outline-none focus:border-[#0B2D66] w-full sm:w-auto cursor-pointer"
                 >
                   {availableTools.map((tool) => (
                     <option key={tool} value={tool}>
@@ -278,10 +278,10 @@ export const PortfolioPage: React.FC = () => {
                   id="portfolio-sort-select"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as 'featured' | 'timeline' | 'title')}
-                  className="bg-white border border-[#0B706A]/20 rounded-xl px-3 py-2 text-xs font-semibold text-[#064946] outline-none focus:border-[#064946] w-full sm:w-auto cursor-pointer"
+                  className="bg-white border border-[#1769E0]/20 rounded-xl px-3 py-2 text-xs font-semibold text-[#0B2D66] outline-none focus:border-[#0B2D66] w-full sm:w-auto cursor-pointer"
                 >
                   <option value="featured">Featured / Curated</option>
-                  <option value="timeline">Fastest Delivery</option>
+                  <option value="timeline">Project Timeline</option>
                   <option value="title">Alphabetical (A–Z)</option>
                 </select>
               </div>
@@ -289,18 +289,18 @@ export const PortfolioPage: React.FC = () => {
           </div>
 
           {/* 3. Results Summary Row */}
-          <div className="pb-6 text-xs font-semibold text-[#526060] flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#0B706A]/15 mb-8">
+          <div className="pb-6 text-xs font-semibold text-[#526060] flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1769E0]/15 mb-8">
             <div className="flex items-center gap-2">
-              <span className="uppercase tracking-wider font-bold text-[#064946]">
+              <span className="uppercase tracking-wider font-bold text-[#0B2D66]">
                 Showing {filteredProjects.length} of {PORTFOLIO_ITEMS.length} Projects
               </span>
               {selectedCategory !== 'All' && (
-                <span className="px-2 py-0.5 rounded-full bg-[#064946]/10 text-[#064946] text-[11px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#0B2D66]/10 text-[#0B2D66] text-[11px] font-bold">
                   Category: {selectedCategory}
                 </span>
               )}
               {selectedTool !== 'All' && (
-                <span className="px-2 py-0.5 rounded-full bg-[#F5A623]/20 text-[#172222] text-[11px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#60A5FA]/20 text-[#172222] text-[11px] font-bold">
                   Tool: {selectedTool}
                 </span>
               )}
@@ -311,7 +311,7 @@ export const PortfolioPage: React.FC = () => {
               )}
             </div>
 
-            <span className="text-[#064946] text-xs">
+            <span className="text-[#0B2D66] text-xs">
               Click any project card to review complete scope and deliverables
             </span>
           </div>
@@ -323,12 +323,12 @@ export const PortfolioPage: React.FC = () => {
                 <div
                   key={item.id}
                   id={`portfolio-item-${item.id}`}
-                  className="bg-[#F8FBFA] rounded-3xl overflow-hidden border border-[#0B706A]/15 hover:border-[#0B706A]/40 transition-all duration-300 hover:shadow-xl flex flex-col justify-between group"
+                  className="bg-[#F8FBFA] rounded-3xl overflow-hidden border border-[#1769E0]/15 hover:border-[#1769E0]/40 transition-all duration-300 hover:shadow-xl flex flex-col justify-between group"
                 >
                   <div>
                     {/* Image Container with zoom */}
                     <div
-                      className="relative h-72 sm:h-80 overflow-hidden bg-[#033B39] cursor-pointer"
+                      className="relative h-72 sm:h-80 overflow-hidden bg-[#06142E] cursor-pointer"
                       onClick={() => setSelectedProject(item)}
                     >
                       <img
@@ -338,8 +338,8 @@ export const PortfolioPage: React.FC = () => {
                         loading="lazy"
                         referrerPolicy="no-referrer"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#033B39]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="bg-[#F5A623] text-[#172222] font-bold text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#06142E]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="bg-[#60A5FA] text-[#172222] font-bold text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5">
                           <span>View Project Case</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </span>
@@ -347,15 +347,15 @@ export const PortfolioPage: React.FC = () => {
 
                       {/* Top Left: Category Badge */}
                       <div className="absolute top-4 left-4">
-                        <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#033B39]/90 text-white backdrop-blur-md border border-white/20">
+                        <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#06142E]/90 text-white backdrop-blur-md border border-white/20">
                           {item.category}
                         </span>
                       </div>
 
                       {/* Top Right: Timeline Badge */}
                       <div className="absolute top-4 right-4">
-                        <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-[#064946] backdrop-blur-md shadow-sm flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-[#F5A623]" />
+                        <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-[#0B2D66] backdrop-blur-md shadow-sm flex items-center gap-1">
+                          <Clock className="w-3 h-3 text-[#60A5FA]" />
                           <span>{item.timeline}</span>
                         </span>
                       </div>
@@ -378,13 +378,13 @@ export const PortfolioPage: React.FC = () => {
 
                     {/* Card Content */}
                     <div className="p-7 sm:p-8">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#F5A623] mb-1.5">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#60A5FA] mb-1.5">
                         {item.clientType}
                       </div>
 
                       <h3
                         onClick={() => setSelectedProject(item)}
-                        className="font-display font-bold text-2xl text-[#033B39] mb-3 group-hover:text-[#064946] transition-colors cursor-pointer"
+                        className="font-display font-bold text-2xl text-[#06142E] mb-3 group-hover:text-[#0B2D66] transition-colors cursor-pointer"
                       >
                         {item.title}
                       </h3>
@@ -395,7 +395,7 @@ export const PortfolioPage: React.FC = () => {
 
                       {/* Tools Used Pills */}
                       <div className="mb-4">
-                        <div className="text-[11px] font-bold text-[#064946] uppercase tracking-wider mb-2">
+                        <div className="text-[11px] font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                           Technologies & Tools:
                         </div>
                         <div className="flex flex-wrap gap-1.5">
@@ -404,7 +404,7 @@ export const PortfolioPage: React.FC = () => {
                               key={idx}
                               type="button"
                               onClick={() => setSelectedTool(tool)}
-                              className="px-2.5 py-1 rounded-md bg-white border border-[#0B706A]/20 hover:border-[#0B706A] text-xs font-semibold text-[#064946] transition-colors"
+                              className="px-2.5 py-1 rounded-md bg-white border border-[#1769E0]/20 hover:border-[#1769E0] text-xs font-semibold text-[#0B2D66] transition-colors"
                               title={`Filter by ${tool}`}
                             >
                               {tool}
@@ -414,19 +414,19 @@ export const PortfolioPage: React.FC = () => {
                       </div>
 
                       {/* Key Deliverable */}
-                      <div className="text-xs text-[#526060] p-3.5 rounded-xl bg-white border border-[#0B706A]/15">
-                        <strong className="text-[#064946]">Key Deliverables: </strong>
+                      <div className="text-xs text-[#526060] p-3.5 rounded-xl bg-white border border-[#1769E0]/15">
+                        <strong className="text-[#0B2D66]">Key Deliverables: </strong>
                         <span>{item.deliverables.join(' • ')}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Card Actions Footer */}
-                  <div className="px-7 sm:px-8 pb-6 pt-3 border-t border-[#0B706A]/10 flex items-center justify-between">
+                  <div className="px-7 sm:px-8 pb-6 pt-3 border-t border-[#1769E0]/10 flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => setSelectedProject(item)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#064946] hover:text-[#F5A623] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2D66] hover:text-[#60A5FA] transition-colors"
                     >
                       <span>View Case Study</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -434,7 +434,7 @@ export const PortfolioPage: React.FC = () => {
 
                     <Link
                       to={`/contact?service=${encodeURIComponent(item.title)}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#F5A623] hover:text-[#e0951b] bg-[#064946] hover:bg-[#033B39] px-3.5 py-2 rounded-xl shadow-sm transition-all"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#60A5FA] hover:text-[#3B82F6] bg-[#0B2D66] hover:bg-[#06142E] px-3.5 py-2 rounded-xl shadow-sm transition-all"
                     >
                       <span>Request Similar Project</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -445,11 +445,11 @@ export const PortfolioPage: React.FC = () => {
             </div>
           ) : (
             /* 5. Zero-State Fallback when no projects match */
-            <div className="p-12 sm:p-16 rounded-3xl bg-[#F8FBFA] border border-[#0B706A]/20 text-center max-w-xl mx-auto my-12">
-              <div className="w-14 h-14 rounded-2xl bg-[#064946]/10 text-[#064946] flex items-center justify-center mx-auto mb-4">
+            <div className="p-12 sm:p-16 rounded-3xl bg-[#F8FBFA] border border-[#1769E0]/20 text-center max-w-xl mx-auto my-12">
+              <div className="w-14 h-14 rounded-2xl bg-[#0B2D66]/10 text-[#0B2D66] flex items-center justify-center mx-auto mb-4">
                 <Search className="w-7 h-7" />
               </div>
-              <h3 className="font-display font-bold text-xl text-[#033B39] mb-2">
+              <h3 className="font-display font-bold text-xl text-[#06142E] mb-2">
                 No Projects Match Your Filter
               </h3>
               <p className="text-xs sm:text-sm text-[#526060] leading-relaxed mb-6">
@@ -459,20 +459,20 @@ export const PortfolioPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="inline-flex items-center gap-2 bg-[#064946] hover:bg-[#033B39] text-white font-bold text-xs px-6 py-3 rounded-full transition-transform hover:-translate-y-0.5 shadow-md"
+                className="inline-flex items-center gap-2 bg-[#0B2D66] hover:bg-[#06142E] text-white font-bold text-xs px-6 py-3 rounded-full transition-transform hover:-translate-y-0.5 shadow-md"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-[#F5A623]" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#60A5FA]" />
                 <span>Show All Projects</span>
               </button>
             </div>
           )}
 
           {/* 6. Custom Consultation Note */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-[#F4F9F8] border border-[#0B706A]/15 text-center max-w-3xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F5A623] block mb-1">
+          <div className="p-8 sm:p-10 rounded-3xl bg-[#F3F6FB] border border-[#1769E0]/15 text-center max-w-3xl mx-auto">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#60A5FA] block mb-1">
               Custom Requirements
             </span>
-            <h4 className="font-display font-extrabold text-xl sm:text-2xl text-[#033B39] mb-2">
+            <h4 className="font-display font-extrabold text-xl sm:text-2xl text-[#06142E] mb-2">
               Have a Project That Doesn&apos;t Fit Neatly into a Box?
             </h4>
             <p className="text-xs sm:text-sm text-[#526060] leading-relaxed mb-6 max-w-xl mx-auto">
@@ -480,10 +480,10 @@ export const PortfolioPage: React.FC = () => {
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#064946] hover:bg-[#033B39] text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-md"
+              className="inline-flex items-center gap-2 bg-[#0B2D66] hover:bg-[#06142E] text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-md"
             >
               <span>Schedule a 1-on-1 Consultation</span>
-              <ArrowRight className="w-4 h-4 text-[#F5A623]" />
+              <ArrowRight className="w-4 h-4 text-[#60A5FA]" />
             </Link>
           </div>
         </div>

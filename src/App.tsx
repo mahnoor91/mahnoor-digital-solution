@@ -25,7 +25,7 @@ function AppLayout() {
     location.pathname.startsWith('/hunter');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F7F2] text-[#172222] font-sans selection:bg-[#F5A623]/30 selection:text-[#064946]">
+    <div className="min-h-screen flex flex-col bg-[#F7F7F2] text-[#172222] font-sans selection:bg-[#60A5FA]/30 selection:text-[#0B2D66]">
       {/* Floating Sticky Navigation Bar - Only for public pages (eliminates duplicate header on dashboard) */}
       {!isDashboardRoute && <Navbar />}
 

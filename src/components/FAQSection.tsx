@@ -37,14 +37,14 @@ export const FAQSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-20 bg-[#F4F9F8] border-y border-[#0B706A]/10">
+    <section className="py-20 bg-[#F3F6FB] border-y border-[#1769E0]/10">
       <div className="max-w-3xl mx-auto px-6 sm:px-8">
         <div className="text-center mb-10">
-          <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#0B706A] bg-[#0B706A]/10 px-3 py-1.5 rounded-full mb-4">
+          <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#1769E0] bg-[#1769E0]/10 px-3 py-1.5 rounded-full mb-4">
             <HelpCircle className="w-3.5 h-3.5" />
             Frequently Asked Questions
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#033B39]">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#06142E]">
             Questions clients ask before starting
           </h2>
         </div>
@@ -55,7 +55,7 @@ export const FAQSection: React.FC = () => {
             return (
               <div
                 key={item.q}
-                className="bg-white rounded-2xl border border-[#0B706A]/15 overflow-hidden shadow-xs"
+                className="bg-white rounded-2xl border border-[#1769E0]/15 overflow-hidden shadow-xs"
               >
                 <button
                   type="button"
@@ -64,7 +64,7 @@ export const FAQSection: React.FC = () => {
                 >
                   <span className="font-bold text-sm text-[#172222]">{item.q}</span>
                   <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-[#0B706A] transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    className={`w-4 h-4 shrink-0 text-[#1769E0] transition-transform ${isOpen ? 'rotate-180' : ''}`}
                   />
                 </button>
                 {isOpen && (

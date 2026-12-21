@@ -14,7 +14,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
   return (
     <div
       id="project-detail-modal-backdrop"
-      className="fixed inset-0 z-50 bg-[#033B39]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#06142E]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >
       <div
@@ -33,16 +33,16 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
         </button>
 
         {/* Modal Top Image */}
-        <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-[#064946]">
+        <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-[#0B2D66]">
           <img loading="lazy" decoding="async"
             src={project.image}
             alt={project.title}
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#033B39] via-transparent to-transparent opacity-80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#06142E] via-transparent to-transparent opacity-80" />
           <div className="absolute bottom-5 left-6 right-6 text-white">
-            <span className="inline-block px-3 py-1 bg-[#F5A623] text-[#172222] text-xs font-bold rounded-full uppercase tracking-wider mb-2">
+            <span className="inline-block px-3 py-1 bg-[#60A5FA] text-[#172222] text-xs font-bold rounded-full uppercase tracking-wider mb-2">
               {project.category}
             </span>
             <h3 className="font-display font-bold text-2xl sm:text-3xl text-white">
@@ -61,13 +61,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
             </div>
             <div>
               <span className="text-[#667272] block flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-[#075B57]" /> Turnaround
+                <Clock className="w-3.5 h-3.5 text-[#123F91]" /> Turnaround
               </span>
               <span className="font-semibold text-[#172222]">{project.timeline}</span>
             </div>
             <div>
               <span className="text-[#667272] block">Project Type</span>
-              <span className="font-semibold text-[#075B57]">
+              <span className="font-semibold text-[#123F91]">
                 {project.isConcept ? 'Concept Sample' : 'Live Client Project'}
               </span>
             </div>
@@ -78,7 +78,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#075B57] hover:text-[#033B39] underline underline-offset-2"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#123F91] hover:text-[#06142E] underline underline-offset-2"
             >
               Visit the live site
               <ExternalLink className="w-3.5 h-3.5" />
@@ -99,7 +99,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {project.deliverables.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#172222]">
-                  <CheckCircle className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
+                  <CheckCircle className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -115,7 +115,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
               {project.toolsUsed.map((tool, idx) => (
                 <span
                   key={idx}
-                  className="px-3 py-1 rounded-full bg-[#F7F7F2] text-[#075B57] text-xs font-semibold border border-gray-200"
+                  className="px-3 py-1 rounded-full bg-[#F7F7F2] text-[#123F91] text-xs font-semibold border border-gray-200"
                 >
                   {tool}
                 </span>
@@ -135,10 +135,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
               onClose();
               onInquire(project.title);
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#075B57] hover:bg-[#064946] text-white font-semibold text-sm px-6 py-3 rounded-full transition-all shadow-md hover:shadow-lg"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#123F91] hover:bg-[#0B2D66] text-white font-semibold text-sm px-6 py-3 rounded-full transition-all shadow-md hover:shadow-lg"
           >
             <span>Request Project Like This</span>
-            <ArrowRight className="w-4 h-4 text-[#F5A623]" />
+            <ArrowRight className="w-4 h-4 text-[#60A5FA]" />
           </button>
         </div>
       </div>

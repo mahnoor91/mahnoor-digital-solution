@@ -23,29 +23,12 @@ export const AboutPage: React.FC = () => {
 
   usePageSEO(
     'About Mahnoor Naaz — Freelance Web Designer & Digital Solutions Specialist',
-    'Learn about Mahnoor Naaz, a freelance WordPress developer and digital designer with 6+ years experience serving clients across Pakistan, USA, UK and UAE.'
+    'Learn about Mahnoor Naaz and Mahnoor Digital Solution, offering WordPress website design and creative digital services for businesses.'
   );
   const milestones = [
-    {
-      label: 'Global Clients',
-      value: '20+',
-      description: 'Entrepreneurs, agencies, and clinics served across North America, Europe & GCC',
-    },
-    {
-      label: 'Satisfaction Rate',
-      value: '99%',
-      description: 'Committed to iterative revisions until every project detail is 100% right',
-    },
-    {
-      label: 'Turnaround Time',
-      value: '3-7 Days',
-      description: 'Rapid sprint delivery powered by modern design frameworks & smart workflows',
-    },
-    {
-      label: 'Service Coverage',
-      value: '18 Services',
-      description: 'From WordPress & WooCommerce to Canva suites, SEO copy & AI solutions',
-    },
+    { label: 'Years of Practice', value: '5+', description: 'Experience across website and digital design work.' },
+    { label: 'Core Service Areas', value: '5+', description: 'Website design, creative design, content, SEO and digital support.' },
+    { label: 'Remote Availability', value: 'Global', description: 'Available to discuss projects with businesses internationally.' },
   ];
 
   const pillars = [
@@ -72,16 +55,16 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-[#172222]">
       {/* Page Hero Header */}
-      <section className="bg-gradient-to-b from-[#033B39] via-[#064946] to-[#075B57] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#F5A623]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#0B706A]/30 rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
+        <div className="absolute top-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
           {/* Breadcrumbs / Tag */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <Link to="/" className="hover:text-[#F5A623] transition-colors">Home</Link>
+            <Link to="/" className="hover:text-[#60A5FA] transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#F5A623]">About Me</span>
+            <span className="text-[#60A5FA]">About Me</span>
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
@@ -95,7 +78,7 @@ export const AboutPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#F5A623] hover:bg-[#e0951b] text-[#172222] font-bold text-sm px-6 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
+              className="inline-flex items-center gap-2 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-sm px-6 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
             >
               <span>Work With Me</span>
               <ArrowRight className="w-4 h-4" />
@@ -116,7 +99,7 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Visual Column */}
             <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#033B39]">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#06142E]">
                 <img
                   src={ASSETS.heroFreelancer}
                   alt="Mahnoor Digital Specialist"
@@ -124,9 +107,9 @@ export const AboutPage: React.FC = () => {
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#033B39]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#06142E]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#F5A623] mb-1">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#60A5FA] mb-1">
                     Mahnoor
                   </div>
                   <div className="font-display font-extrabold text-xl">
@@ -136,9 +119,9 @@ export const AboutPage: React.FC = () => {
               </div>
 
               {/* Floating detail badge */}
-              <div className="absolute -bottom-6 -right-2 sm:right-4 bg-white rounded-2xl p-4 shadow-xl border border-[#0B706A]/20 max-w-[240px]">
-                <div className="flex items-center gap-2 text-[#064946] mb-1">
-                  <Globe className="w-4 h-4 text-[#F5A623]" />
+              <div className="absolute -bottom-6 -right-2 sm:right-4 bg-white rounded-2xl p-4 shadow-xl border border-[#1769E0]/20 max-w-[240px]">
+                <div className="flex items-center gap-2 text-[#0B2D66] mb-1">
+                  <Globe className="w-4 h-4 text-[#60A5FA]" />
                   <span className="font-bold text-xs">Remote Worldwide</span>
                 </div>
                 <p className="text-[11px] text-[#526060]">
@@ -149,21 +132,21 @@ export const AboutPage: React.FC = () => {
 
             {/* Narrative Column */}
             <div className="lg:col-span-7 flex flex-col items-start">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#064946]/10 text-[#064946] text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
-                <Sparkles className="w-4 h-4 text-[#F5A623]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B2D66]/10 text-[#0B2D66] text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
+                <Sparkles className="w-4 h-4 text-[#60A5FA]" />
                 <span>My Story & Mission</span>
               </div>
 
-              <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#033B39] tracking-tight leading-tight mb-6">
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#06142E] tracking-tight leading-tight mb-6">
                 A Dedicated Partner for Your Online Success
               </h2>
 
               <div className="space-y-4 text-[#526060] text-sm sm:text-base leading-relaxed mb-8">
                 <p>
-                  I created <strong className="text-[#033B39]">Mahnoor Digital Solution</strong> with a single mission: to eliminate the friction, delays, and confusing technical jargon that business owners encounter when trying to launch or scale their online presence.
+                  I created <strong className="text-[#06142E]">Mahnoor Digital Solution</strong> with a single mission: to eliminate the friction, delays, and confusing technical jargon that business owners encounter when trying to launch or scale their online presence.
                 </p>
                 <p>
-                  Too many business owners are handed broken, sluggish websites built on complicated custom systems they can't manage themselves. My approach is different: I combine the unmatched versatility of <strong>WordPress & Elementor</strong> with the intuitive simplicity of <strong>Canva Pro templates</strong>. This guarantees that your brand looks world-class today and remains completely editable by you tomorrow.
+                  Too many business owners are handed broken, sluggish websites built on complicated custom systems they can't manage themselves. My approach is different: I combine the unmatched versatility of <strong>WordPress & Elementor</strong> with the intuitive simplicity of <strong>Canva Pro templates</strong>. Where the project scope allows, I build with tools that make future text and image updates easier for you.
                 </p>
                 <p>
                   By thoughtfully embracing next-generation AI tools, I am able to prototype, draft, and organize assets in hours rather than weeks. This translates to faster turnaround times, lower overhead, and more attention invested in your unique brand narrative.
@@ -172,30 +155,30 @@ export const AboutPage: React.FC = () => {
 
               {/* Key Values List */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full mb-8">
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#033B39] font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-[#0B706A] shrink-0" />
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#06142E] font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-[#1769E0] shrink-0" />
                   <span>Bespoke, original layouts</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#033B39] font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-[#0B706A] shrink-0" />
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#06142E] font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-[#1769E0] shrink-0" />
                   <span>Mobile & desktop responsiveness</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#033B39] font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-[#0B706A] shrink-0" />
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#06142E] font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-[#1769E0] shrink-0" />
                   <span>Clear project milestones & deadlines</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#033B39] font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-[#0B706A] shrink-0" />
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#06142E] font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-[#1769E0] shrink-0" />
                   <span>Complete post-launch handover training</span>
                 </div>
               </div>
 
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#064946] hover:bg-[#033B39] text-white font-bold text-sm px-7 py-3.5 rounded-full transition-all duration-150 shadow-md"
+                className="inline-flex items-center gap-2 bg-[#0B2D66] hover:bg-[#06142E] text-white font-bold text-sm px-7 py-3.5 rounded-full transition-all duration-150 shadow-md"
               >
                 <span>Discuss Your Project Directly</span>
-                <ArrowRight className="w-4 h-4 text-[#F5A623]" />
+                <ArrowRight className="w-4 h-4 text-[#60A5FA]" />
               </Link>
             </div>
           </div>
@@ -203,19 +186,19 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Key Milestones & Experience Stats */}
-      <section className="py-16 bg-[#F4F9F8] border-y border-[#0B706A]/15">
+      <section className="py-16 bg-[#F3F6FB] border-y border-[#1769E0]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {milestones.map((m, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-3xl p-6 sm:p-8 border border-[#0B706A]/15 shadow-sm text-center sm:text-left flex flex-col justify-between"
+                className="bg-white rounded-3xl p-6 sm:p-8 border border-[#1769E0]/15 shadow-sm text-center sm:text-left flex flex-col justify-between"
               >
                 <div>
-                  <div className="font-display font-extrabold text-3xl sm:text-4xl text-[#064946] mb-2">
+                  <div className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B2D66] mb-2">
                     {m.value}
                   </div>
-                  <div className="text-sm font-bold text-[#033B39] mb-2 uppercase tracking-wide">
+                  <div className="text-sm font-bold text-[#06142E] mb-2 uppercase tracking-wide">
                     {m.label}
                   </div>
                 </div>
@@ -232,10 +215,10 @@ export const AboutPage: React.FC = () => {
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#064946]/10 text-[#064946] text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B2D66]/10 text-[#0B2D66] text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
               <span>My Philosophy</span>
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#033B39] tracking-tight mb-4">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#06142E] tracking-tight mb-4">
               Built on Principles That Prioritize Your Growth
             </h2>
             <p className="text-base text-[#526060]">
@@ -249,12 +232,12 @@ export const AboutPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="bg-[#F8FBFA] rounded-3xl p-8 border border-[#0B706A]/15 hover:border-[#0B706A]/40 transition-all hover:shadow-lg flex flex-col items-start"
+                  className="bg-[#F8FBFA] rounded-3xl p-8 border border-[#1769E0]/15 hover:border-[#1769E0]/40 transition-all hover:shadow-lg flex flex-col items-start"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-[#064946] text-[#F5A623] flex items-center justify-center mb-6 shadow-sm">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0B2D66] text-[#60A5FA] flex items-center justify-center mb-6 shadow-sm">
                     <IconComp className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display font-bold text-xl text-[#033B39] mb-3">
+                  <h3 className="font-display font-bold text-xl text-[#06142E] mb-3">
                     {pillar.title}
                   </h3>
                   <p className="text-sm text-[#526060] leading-relaxed">
@@ -268,7 +251,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Professional Approach & 4-Step Process */}
-      <section className="py-20 bg-[#033B39] text-white">
+      <section className="py-20 bg-[#06142E] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs sm:text-sm font-bold uppercase tracking-wider mb-4 border border-white/15">
@@ -286,11 +269,11 @@ export const AboutPage: React.FC = () => {
             {PROCESS_STEPS.map((step, idx) => (
               <div
                 key={step.number}
-                className="bg-[#064946]/80 rounded-3xl p-6 border border-[#0B706A]/50 flex flex-col justify-between"
+                className="bg-[#0B2D66]/80 rounded-3xl p-6 border border-[#1769E0]/50 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-display font-extrabold text-3xl text-[#F5A623]">
+                    <span className="font-display font-extrabold text-3xl text-[#60A5FA]">
                       {step.number}
                     </span>
                     <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-white/90">
@@ -304,7 +287,7 @@ export const AboutPage: React.FC = () => {
                     {step.description}
                   </p>
                 </div>
-                <div className="pt-3 border-t border-white/10 text-[11px] text-[#F5A623] font-semibold">
+                <div className="pt-3 border-t border-white/10 text-[11px] text-[#60A5FA] font-semibold">
                   Deliverables: {step.deliverables.join(', ')}
                 </div>
               </div>
@@ -316,13 +299,13 @@ export const AboutPage: React.FC = () => {
       {/* Teaser Box for Skills & Tools */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#F4F9F8] rounded-3xl p-8 sm:p-12 border border-[#0B706A]/20 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="bg-[#F3F6FB] rounded-3xl p-8 sm:p-12 border border-[#1769E0]/20 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
-                <Terminal className="w-4 h-4 text-[#F5A623]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
+                <Terminal className="w-4 h-4 text-[#60A5FA]" />
                 <span>Toolbox & Technical Proficiency</span>
               </div>
-              <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#033B39] mb-3">
+              <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#06142E] mb-3">
                 Curious About the Exact Tools & Technologies I Use?
               </h3>
               <p className="text-sm sm:text-base text-[#526060] leading-relaxed">
@@ -331,10 +314,10 @@ export const AboutPage: React.FC = () => {
             </div>
             <Link
               to="/skills"
-              className="inline-flex items-center gap-2 bg-[#064946] hover:bg-[#033B39] text-white font-bold text-sm px-7 py-4 rounded-full transition-transform hover:-translate-y-0.5 shrink-0 shadow-md"
+              className="inline-flex items-center gap-2 bg-[#0B2D66] hover:bg-[#06142E] text-white font-bold text-sm px-7 py-4 rounded-full transition-transform hover:-translate-y-0.5 shrink-0 shadow-md"
             >
               <span>View Skills & Tools Page</span>
-              <ArrowRight className="w-4 h-4 text-[#F5A623]" />
+              <ArrowRight className="w-4 h-4 text-[#60A5FA]" />
             </Link>
           </div>
         </div>

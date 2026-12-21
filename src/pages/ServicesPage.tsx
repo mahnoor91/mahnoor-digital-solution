@@ -119,15 +119,15 @@ export const ServicesPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-[#172222]">
       {/* Page Hero Header */}
-      <section className="bg-gradient-to-b from-[#033B39] via-[#064946] to-[#075B57] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#F5A623]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#0B706A]/30 rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
+        <div className="absolute top-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <Link to="/" className="hover:text-[#F5A623] transition-colors">Home</Link>
+            <Link to="/" className="hover:text-[#60A5FA] transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#F5A623]">Digital Services</span>
+            <span className="text-[#60A5FA]">Digital Services</span>
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
@@ -141,7 +141,7 @@ export const ServicesPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#F5A623] hover:bg-[#e0951b] text-[#172222] font-bold text-sm px-7 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
+              className="inline-flex items-center gap-2 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-sm px-7 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
             >
               <span>Request a Custom Quote</span>
               <ArrowRight className="w-4 h-4" />
@@ -160,7 +160,7 @@ export const ServicesPage: React.FC = () => {
       <section className="py-20 bg-white" id="service-directory">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Controls Bar: Category Tabs & Search Bar */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-12 border-b border-[#0B706A]/15">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-12 border-b border-[#1769E0]/15">
             {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
               {categories.map((cat) => (
@@ -170,8 +170,8 @@ export const ServicesPage: React.FC = () => {
                   onClick={() => handleCategoryChange(cat.id)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 ${
                     selectedCategory === cat.id
-                      ? 'bg-[#064946] text-white shadow-md'
-                      : 'bg-[#F4F9F8] text-[#526060] hover:bg-[#E8F3F1] hover:text-[#064946]'
+                      ? 'bg-[#0B2D66] text-white shadow-md'
+                      : 'bg-[#F3F6FB] text-[#526060] hover:bg-[#E8F3F1] hover:text-[#0B2D66]'
                   }`}
                 >
                   {cat.label} ({cat.count})
@@ -187,7 +187,7 @@ export const ServicesPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search services..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F4F9F8] border border-[#0B706A]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B706A] focus:bg-white transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F3F6FB] border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0] focus:bg-white transition-all"
               />
             </div>
           </div>
@@ -207,21 +207,21 @@ export const ServicesPage: React.FC = () => {
                 <div
                   key={service.id}
                   id={`service-${service.id}`}
-                  className="bg-[#F8FBFA] rounded-3xl p-7 border border-[#0B706A]/15 hover:border-[#0B706A]/40 transition-all duration-300 hover:shadow-xl flex flex-col justify-between group"
+                  className="bg-[#F8FBFA] rounded-3xl p-7 border border-[#1769E0]/15 hover:border-[#1769E0]/40 transition-all duration-300 hover:shadow-xl flex flex-col justify-between group"
                 >
                   <div>
                     {/* Header Row */}
                     <div className="flex items-center justify-between mb-5">
-                      <div className="w-12 h-12 rounded-2xl bg-[#064946] text-[#F5A623] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                      <div className="w-12 h-12 rounded-2xl bg-[#0B2D66] text-[#60A5FA] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                         <IconComponent className="w-6 h-6" />
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#064946]/10 text-[#064946]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0B2D66]/10 text-[#0B2D66]">
                         {service.categoryLabel}
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="font-display font-bold text-xl text-[#033B39] mb-3 group-hover:text-[#064946] transition-colors leading-snug">
+                    <h3 className="font-display font-bold text-xl text-[#06142E] mb-3 group-hover:text-[#0B2D66] transition-colors leading-snug">
                       {service.title}
                     </h3>
 
@@ -231,19 +231,19 @@ export const ServicesPage: React.FC = () => {
                     </p>
 
                     {/* Ideal Client Archetype */}
-                    <div className="mb-5 p-3 rounded-xl bg-white/70 border border-[#0B706A]/15 text-[11px] text-[#344040]">
-                      <strong className="text-[#064946] block mb-0.5">Best Suited For:</strong>
+                    <div className="mb-5 p-3 rounded-xl bg-white/70 border border-[#1769E0]/15 text-[11px] text-[#344040]">
+                      <strong className="text-[#0B2D66] block mb-0.5">Best Suited For:</strong>
                       {suitability}
                     </div>
 
                     {/* Feature Details List */}
                     <div className="space-y-2 mb-6">
-                      <div className="text-[11px] font-bold text-[#064946] uppercase tracking-wider">
+                      <div className="text-[11px] font-bold text-[#0B2D66] uppercase tracking-wider">
                         Key Features & Deliverables:
                       </div>
                       {service.details.map((detail, idx) => (
                         <div key={idx} className="flex items-start gap-2 text-xs text-[#344040]">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0B706A] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#1769E0] shrink-0 mt-0.5" />
                           <span className="leading-snug">{detail}</span>
                         </div>
                       ))}
@@ -251,18 +251,18 @@ export const ServicesPage: React.FC = () => {
                   </div>
 
                   {/* Card Bottom: Deliverable Badge & CTA */}
-                  <div className="pt-4 border-t border-[#0B706A]/10 flex flex-col gap-3">
+                  <div className="pt-4 border-t border-[#1769E0]/10 flex flex-col gap-3">
                     <div className="text-[11px] text-[#526060] flex items-center gap-1.5">
-                      <span className="font-bold text-[#064946]">Deliverable:</span>
+                      <span className="font-bold text-[#0B2D66]">Deliverable:</span>
                       <span className="truncate">{service.deliverables}</span>
                     </div>
 
                     <Link
                       to={`/contact?service=${encodeURIComponent(service.title)}`}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-[#064946] hover:bg-[#033B39] text-white text-xs font-bold py-3 px-4 rounded-xl transition-all duration-150 shadow-sm hover:shadow active:scale-[0.98]"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-[#0B2D66] hover:bg-[#06142E] text-white text-xs font-bold py-3 px-4 rounded-xl transition-all duration-150 shadow-sm hover:shadow active:scale-[0.98]"
                     >
                       <span>Inquire About This Service</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#F5A623]" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#60A5FA]" />
                     </Link>
                   </div>
                 </div>
@@ -272,7 +272,7 @@ export const ServicesPage: React.FC = () => {
 
           {/* Empty State */}
           {filteredServices.length === 0 && (
-            <div className="text-center py-16 bg-[#F8FBFA] rounded-3xl border border-[#0B706A]/15 my-8">
+            <div className="text-center py-16 bg-[#F8FBFA] rounded-3xl border border-[#1769E0]/15 my-8">
               <p className="text-sm text-[#526060] mb-4">
                 No services found matching "{searchQuery}".
               </p>
@@ -282,7 +282,7 @@ export const ServicesPage: React.FC = () => {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#064946] text-white text-xs font-semibold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2D66] text-white text-xs font-semibold"
               >
                 <span>Reset Filters</span>
               </button>
@@ -292,10 +292,10 @@ export const ServicesPage: React.FC = () => {
       </section>
 
       {/* Process Reminder Section */}
-      <section className="py-20 bg-[#F4F9F8] border-t border-[#0B706A]/15">
+      <section className="py-20 bg-[#F3F6FB] border-t border-[#1769E0]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto">
-            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#033B39] mb-4">
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#06142E] mb-4">
               Need a Custom Multi-Service Package?
             </h2>
             <p className="text-sm sm:text-base text-[#526060] leading-relaxed mb-8">
@@ -303,7 +303,7 @@ export const ServicesPage: React.FC = () => {
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#F5A623] hover:bg-[#e0951b] text-[#172222] font-bold text-sm px-8 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-md"
+              className="inline-flex items-center gap-2 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-sm px-8 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-md"
             >
               <span>Request Custom Package</span>
               <ArrowRight className="w-4 h-4" />

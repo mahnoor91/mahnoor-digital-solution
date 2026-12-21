@@ -16,13 +16,12 @@ import { SITE_CONFIG, SERVICES } from '../config/portfolioData';
 import { buildWhatsAppUrl } from '../config/portfolioData';
 import { ContactFormData } from '../types';
 import { usePageSEO } from '../hooks/usePageSEO';
-import { WEB3FORMS_KEY } from '../config/portfolioData';
 
 export const ContactPage: React.FC = () => {
 
   usePageSEO(
-    'Contact & Get a Free Quote | Mahnoor Digital Solution',
-    'Get in touch for a free project quote. WhatsApp, email or fill the quick contact form — response within 2 business hours.'
+    'Contact | Mahnoor Digital Solution',
+    'Get in touch about a project. Contact us by WhatsApp or email, or send an inquiry using the contact form.'
   );
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service') || '';
@@ -62,23 +61,23 @@ export const ContactPage: React.FC = () => {
   const faqs = [
     {
       q: 'How does the project onboarding work?',
-      a: 'Once you submit your project brief, I review your requirements within 24 hours. We align on scope, deliverables, and timeline, then initiate work with clear milestone approvals.',
+      a: 'Once you submit your project brief, I review your requirements and respond with the next steps. We align on scope, deliverables, and timeline, then initiate work with clear milestone approvals.',
     },
     {
       q: 'Will I be able to edit and update my website or graphics myself?',
-      a: 'Yes, 100%! I build websites with Elementor / Elementor Pro and create visual assets with master Canva links. You will receive clear video walkthroughs demonstrating how to edit text, swap photos, and manage content with zero coding required.',
+      a: 'Yes. Where included in the project scope, I can provide a walkthrough showing you how to update your website or design assets.',
     },
     {
       q: 'What are your payment terms?',
-      a: 'Projects are structured with clear milestone payments (typically a 50% upfront deposit to commence development, and 50% upon final client sign-off and deployment handover).',
+      a: 'Payment milestones are agreed and confirmed in writing before work begins.',
     },
     {
       q: 'How long does a typical project take to complete?',
-      a: 'Most WordPress business websites and Canva template packs are delivered in 3 to 7 business days, depending on scope complexity and feedback turnaround.',
+      a: 'Project timelines depend on the agreed scope, required content and feedback schedule. A timeline is confirmed before work begins.',
     },
     {
       q: 'Do you offer post-launch support and revisions?',
-      a: 'Yes, every project includes a dedicated revision window to ensure you are completely satisfied, alongside 14 to 30 days of complimentary technical support post-launch.',
+      a: 'Available revisions and any post-launch support are confirmed in the project proposal.',
     },
   ];
 
@@ -120,28 +119,25 @@ export const ContactPage: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const fields = {
+        'form-name': 'mds-contact',
+        'bot-field': '',
+        clientName: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        whatsapp: formData.phone.trim(),
+        service: formData.projectType,
+        budget: formData.budgetRange,
+        preferredDateTime: formData.preferredDateTime.trim(),
+        message: formData.message.trim(),
+        sourcePage: '/contact',
+      };
+      const response = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          clientName: formData.name.trim(),
-          email: formData.email.trim(),
-          phone: formData.phone.trim(),
-          whatsapp: formData.phone.trim(),
-          service: formData.projectType,
-          budget: formData.budgetRange,
-          message: formData.message.trim(),
-          preferredDateTime: formData.preferredDateTime.trim(),
-          sourcePage: '/contact',
-        }),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(fields).toString(),
       });
-
-      const data = await response.json();
-      if (!response.ok || !data.success) {
-        throw new Error(data.error || data.message || 'Failed to submit inquiry. Please try again.');
-      }
-
+      if (!response.ok) throw new Error('Inquiry could not be sent. Please try again or email us directly.');
       setIsSubmitted(true);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -167,15 +163,15 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-[#172222]">
       {/* Page Hero Header */}
-      <section className="bg-gradient-to-b from-[#033B39] via-[#064946] to-[#075B57] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#F5A623]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#0B706A]/30 rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
+        <div className="absolute top-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <Link to="/" className="hover:text-[#F5A623] transition-colors">Home</Link>
+            <Link to="/" className="hover:text-[#60A5FA] transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#F5A623]">Contact & Consultation</span>
+            <span className="text-[#60A5FA]">Contact & Consultation</span>
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
@@ -183,7 +179,7 @@ export const ContactPage: React.FC = () => {
           </h1>
 
           <p className="text-base sm:text-xl text-white/85 max-w-2xl font-normal leading-relaxed mb-4">
-            Have a project in mind, need a quick question answered, or want a custom quotation? Fill out the brief below and I’ll get back to you within 24 hours.
+            Have a project in mind, need a quick question answered, or want a custom quotation? Fill out the brief below and I’ll review your inquiry and reply with the next steps.
           </p>
         </div>
       </section>
@@ -195,10 +191,10 @@ export const ContactPage: React.FC = () => {
             
             {/* Left Column: Contact Cards & Studio Info */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="p-8 rounded-3xl bg-[#064946] text-white shadow-xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-[#0B706A]/30 rounded-full blur-2xl pointer-events-none" />
+              <div className="p-8 rounded-3xl bg-[#0B2D66] text-white shadow-xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-[#1769E0]/30 rounded-full blur-2xl pointer-events-none" />
 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold uppercase tracking-wider text-[#F5A623] mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold uppercase tracking-wider text-[#60A5FA] mb-4">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Direct Communication</span>
                 </div>
@@ -213,14 +209,14 @@ export const ContactPage: React.FC = () => {
                 <div className="space-y-4 pt-4 border-t border-white/15 text-sm">
                   {/* Email */}
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#F5A623] shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#60A5FA] shrink-0">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
                       <span className="text-xs text-white/70 block">Direct Inquiries & Proposals</span>
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
-                        className="font-semibold text-white hover:text-[#F5A623] transition-colors break-all"
+                        className="font-semibold text-white hover:text-[#60A5FA] transition-colors break-all"
                       >
                         {SITE_CONFIG.email}
                       </a>
@@ -257,7 +253,7 @@ export const ContactPage: React.FC = () => {
 
                   {/* Hours */}
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#F5A623] shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#60A5FA] shrink-0">
                       <Clock className="w-5 h-5" />
                     </div>
                     <div>
@@ -269,7 +265,7 @@ export const ContactPage: React.FC = () => {
 
                   {/* Location */}
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#F5A623] shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#60A5FA] shrink-0">
                       <MessageCircle className="w-5 h-5" />
                     </div>
                     <div>
@@ -294,7 +290,7 @@ export const ContactPage: React.FC = () => {
                     </a>
                     <a
                       href={`mailto:${SITE_CONFIG.email}`}
-                      className="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#F5A623] hover:text-[#172222] transition-colors flex items-center justify-center text-white"
+                      className="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#60A5FA] hover:text-[#172222] transition-colors flex items-center justify-center text-white"
                       aria-label="Email"
                       title="Email"
                     >
@@ -305,22 +301,22 @@ export const ContactPage: React.FC = () => {
               </div>
 
               {/* Trust Box */}
-              <div className="p-6 rounded-3xl bg-[#F4F9F8] border border-[#0B706A]/20">
-                <div className="flex items-center gap-2 text-[#064946] font-bold text-sm mb-2">
-                  <ShieldCheck className="w-5 h-5 text-[#0B706A]" />
-                  <span>The Mahnoor Guarantee</span>
+              <div className="p-6 rounded-3xl bg-[#F3F6FB] border border-[#1769E0]/20">
+                <div className="flex items-center gap-2 text-[#0B2D66] font-bold text-sm mb-2">
+                  <ShieldCheck className="w-5 h-5 text-[#1769E0]" />
+                  <span>What to Expect</span>
                 </div>
                 <ul className="text-xs text-[#526060] space-y-2">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0B706A]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1769E0]" />
                     <span>Honest scope analysis & no hidden surprises</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0B706A]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1769E0]" />
                     <span>Video handover guides on every website</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0B706A]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1769E0]" />
                     <span>Rapid milestone delivery with continuous updates</span>
                   </li>
                 </ul>
@@ -329,20 +325,20 @@ export const ContactPage: React.FC = () => {
 
             {/* Right Column: Contact Form */}
             <div className="lg:col-span-7">
-              <div className="bg-[#F8FBFA] rounded-3xl p-8 sm:p-10 border border-[#0B706A]/15 shadow-sm">
+              <div className="bg-[#F8FBFA] rounded-3xl p-8 sm:p-10 border border-[#1769E0]/15 shadow-sm">
                 
                 {isSubmitted ? (
                   <div className="text-center py-12 flex flex-col items-center">
-                    <div className="w-16 h-16 rounded-full bg-[#064946] text-[#F5A623] flex items-center justify-center mb-6 shadow-md">
+                    <div className="w-16 h-16 rounded-full bg-[#0B2D66] text-[#60A5FA] flex items-center justify-center mb-6 shadow-md">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
-                    <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#033B39] mb-3">
+                    <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#06142E] mb-3">
                       Thank You, {formData.name}!
                     </h3>
                     <p className="text-sm text-[#526060] max-w-md mb-6 leading-relaxed">
-                      Your inquiry regarding <strong>{formData.projectType}</strong> has been safely received. I will review your requirements and reach out to <strong>{formData.email}</strong> within 24 hours.
+                      Your inquiry regarding <strong>{formData.projectType}</strong> has been safely received. I will review your requirements and reply to <strong>{formData.email}</strong> after reviewing your inquiry.
                     </p>
-                    <div className="p-4 rounded-2xl bg-white border border-[#0B706A]/15 text-xs text-[#064946] font-medium mb-6">
+                    <div className="p-4 rounded-2xl bg-white border border-[#1769E0]/15 text-xs text-[#0B2D66] font-medium mb-6">
                       Inquiry Reference: #MDS-{Math.floor(100000 + Math.random() * 900000)}
                     </div>
 
@@ -380,7 +376,7 @@ export const ContactPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center gap-2 bg-[#064946] hover:bg-[#033B39] text-white font-bold text-xs px-6 py-3 rounded-full transition-colors"
+                      className="inline-flex items-center gap-2 bg-[#0B2D66] hover:bg-[#06142E] text-white font-bold text-xs px-6 py-3 rounded-full transition-colors"
                     >
                       <span>Send Another Inquiry</span>
                     </button>
@@ -388,7 +384,7 @@ export const ContactPage: React.FC = () => {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
-                      <h3 className="font-display font-bold text-2xl text-[#033B39] mb-1">
+                      <h3 className="font-display font-bold text-2xl text-[#06142E] mb-1">
                         Tell Me About Your Project
                       </h3>
                       <p className="text-xs sm:text-sm text-[#526060]">
@@ -406,7 +402,7 @@ export const ContactPage: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       {/* Name */}
                       <div>
-                        <label className="block text-xs font-bold text-[#033B39] uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
                           Client کا نام (Your Name) <span className="text-red-500">* لازمی</span>
                         </label>
                         <input
@@ -415,13 +411,13 @@ export const ContactPage: React.FC = () => {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. Sarah Jenkins"
-                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#0B706A]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B706A]"
+                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0]"
                         />
                       </div>
 
                       {/* Email */}
                       <div>
-                        <label className="block text-xs font-bold text-[#033B39] uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
                           Email ایڈریس (Email Address) <span className="text-red-500">* لازمی</span>
                         </label>
                         <input
@@ -430,7 +426,7 @@ export const ContactPage: React.FC = () => {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="e.g. sarah@company.com"
-                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#0B706A]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B706A]"
+                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0]"
                         />
                       </div>
                     </div>
@@ -438,7 +434,7 @@ export const ContactPage: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       {/* Phone / WhatsApp */}
                       <div>
-                        <label className="block text-xs font-bold text-[#033B39] uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
                           فون / WhatsApp نمبر (with Country Code) <span className="text-red-500">* لازمی</span>
                         </label>
                         <input
@@ -449,16 +445,16 @@ export const ContactPage: React.FC = () => {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="+971 50 123 4567 or +1 (555) 000-0000"
-                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#0B706A]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B706A]"
+                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0]"
                         />
-                        <p className="mt-1 text-[10px] text-[#033B39]/60">
+                        <p className="mt-1 text-[10px] text-[#06142E]/60">
                           Country code required — we work with international clients. (+ کے ساتھ country code لازمی ہے)
                         </p>
                       </div>
 
                       {/* Date & Time */}
                       <div>
-                        <label className="block text-xs font-bold text-[#033B39] uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
                           تاریخ اور وقت (Preferred Date & Time) <span className="text-red-500">* لازمی</span>
                         </label>
                         <input
@@ -466,7 +462,7 @@ export const ContactPage: React.FC = () => {
                           required
                           value={formData.preferredDateTime}
                           onChange={(e) => setFormData({ ...formData, preferredDateTime: e.target.value })}
-                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#0B706A]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B706A]"
+                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0]"
                         />
                       </div>
                     </div>
@@ -474,14 +470,14 @@ export const ContactPage: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       {/* Service of Interest */}
                       <div>
-                        <label className="block text-xs font-bold text-[#033B39] uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
                           منتخب کردہ سروس: Client interested in <span className="text-red-500">* لازمی</span>
                         </label>
                         <select
                           required
                           value={formData.projectType}
                           onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#0B706A]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B706A]"
+                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0]"
                         >
                           <optgroup label="WordPress & Web Development">
                             <option value="WordPress Website Design">WordPress Website Design</option>
@@ -515,13 +511,13 @@ export const ContactPage: React.FC = () => {
 
                       {/* Budget Tier */}
                       <div>
-                        <label className="block text-xs font-bold text-[#033B39] uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
                           Estimated Budget
                         </label>
                         <select
                           value={formData.budgetRange}
                           onChange={(e) => setFormData({ ...formData, budgetRange: e.target.value })}
-                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#0B706A]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B706A]"
+                          className="w-full px-4 py-3 rounded-2xl bg-white border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0]"
                         >
                           {budgetOptions.map((opt) => (
                             <option key={opt} value={opt}>
@@ -534,7 +530,7 @@ export const ContactPage: React.FC = () => {
 
                     {/* Message / Project Details */}
                     <div>
-                      <label className="block text-xs font-bold text-[#033B39] uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-[#06142E] uppercase tracking-wider mb-2">
                         میسج / پروجیکٹ کی تفصیل (Project Details & Requirements) <span className="text-red-500">* لازمی</span>
                       </label>
                       <textarea
@@ -543,7 +539,7 @@ export const ContactPage: React.FC = () => {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Tell me about your business, the pages/templates you need, any reference websites you like, and your ideal launch date..."
-                        className="w-full px-4 py-3 rounded-2xl bg-white border border-[#0B706A]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B706A]"
+                        className="w-full px-4 py-3 rounded-2xl bg-white border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0]"
                       />
                     </div>
 
@@ -552,7 +548,7 @@ export const ContactPage: React.FC = () => {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full inline-flex items-center justify-center gap-2 bg-[#F5A623] hover:bg-[#e0951b] text-[#172222] font-bold text-sm sm:text-base py-4 px-8 rounded-full transition-transform active:scale-[0.98] shadow-lg disabled:opacity-50"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-sm sm:text-base py-4 px-8 rounded-full transition-transform active:scale-[0.98] shadow-lg disabled:opacity-50"
                       >
                         {isSubmitting ? (
                           <span>Submitting Your Brief...</span>
@@ -566,7 +562,7 @@ export const ContactPage: React.FC = () => {
                     </div>
 
                     <div className="text-center text-[11px] text-[#526060]">
-                      Protected by 24h response guarantee. Your data is kept strictly confidential.
+                      Your inquiry is used only to respond to your project request.
                     </div>
                   </form>
                 )}
@@ -579,14 +575,14 @@ export const ContactPage: React.FC = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-[#F4F9F8] border-t border-[#0B706A]/15">
+      <section className="py-20 bg-[#F3F6FB] border-t border-[#1769E0]/15">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#064946]/10 text-[#064946] text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
-              <HelpCircle className="w-4 h-4 text-[#F5A623]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B2D66]/10 text-[#0B2D66] text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
+              <HelpCircle className="w-4 h-4 text-[#60A5FA]" />
               <span>Frequently Asked Questions</span>
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#033B39]">
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#06142E]">
               Everything You Need to Know Before We Start
             </h2>
           </div>
@@ -595,9 +591,9 @@ export const ContactPage: React.FC = () => {
             {faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-white border border-[#0B706A]/15 shadow-sm"
+                className="p-6 rounded-2xl bg-white border border-[#1769E0]/15 shadow-sm"
               >
-                <h3 className="font-display font-bold text-base sm:text-lg text-[#033B39] mb-2">
+                <h3 className="font-display font-bold text-base sm:text-lg text-[#06142E] mb-2">
                   {faq.q}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#526060] leading-relaxed">

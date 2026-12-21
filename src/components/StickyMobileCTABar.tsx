@@ -12,7 +12,7 @@ import { buildWhatsAppUrl } from '../config/portfolioData';
 export const StickyMobileCTABar: React.FC = () => {
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-30 flex sm:hidden border-t border-[#0B706A]/15 bg-white/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(3,59,57,0.12)]"
+      className="fixed bottom-0 left-0 right-0 z-30 flex sm:hidden border-t border-[#1769E0]/15 bg-white/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(3,59,57,0.12)]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <a
@@ -26,7 +26,7 @@ export const StickyMobileCTABar: React.FC = () => {
       </a>
       <Link
         to="/client-request"
-        className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-[#033B39] text-white font-bold text-xs uppercase tracking-wide active:bg-[#022826]"
+        className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-[#06142E] text-white font-bold text-xs uppercase tracking-wide active:bg-[#022826]"
       >
         <Send className="w-4 h-4" />
         Get Free Quote

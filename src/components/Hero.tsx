@@ -13,14 +13,14 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
   return (
     <section
       id="hero"
-      className="relative bg-gradient-to-b from-[#033B39] via-[#064946] to-[#075B57] text-white pt-32 pb-24 md:pt-40 md:pb-36 overflow-hidden curved-bottom"
+      className="relative bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-32 pb-24 md:pt-40 md:pb-36 overflow-hidden curved-bottom"
     >
       {/* Subtle organic background decoration */}
-      <div className="absolute top-10 left-1/4 w-96 h-96 bg-[#0B706A]/30 rounded-full blur-3xl pointer-events-none -z-0" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#F5A623]/10 rounded-full blur-3xl pointer-events-none -z-0" />
+      <div className="absolute top-10 left-1/4 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none -z-0" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none -z-0" />
 
       {/* Decorative stars and geometric marks */}
-      <div className="absolute top-28 left-8 sm:left-16 text-[#F5A623]/40 pointer-events-none animate-pulse">
+      <div className="absolute top-28 left-8 sm:left-16 text-[#60A5FA]/40 pointer-events-none animate-pulse">
         <Sparkles className="w-6 h-6" />
       </div>
       <div className="absolute top-1/2 right-6 text-white/20 pointer-events-none">
@@ -45,7 +45,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
                 id="hero-eyebrow"
                 className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md shadow-sm"
               >
-                <span className="w-2 h-2 rounded-full bg-[#F5A623] animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-[#60A5FA] animate-ping" />
                 <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-white/90">
                   DIGITAL SOLUTIONS • DESIGN • AI
                 </span>
@@ -62,7 +62,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
 
             {/* Highlighted Phrase */}
             <div className="mb-6">
-              <span className="font-display font-extrabold text-2xl sm:text-4xl text-[#F5A623] tracking-wide inline-block">
+              <span className="font-display font-extrabold text-2xl sm:text-4xl text-[#60A5FA] tracking-wide inline-block">
                 Design. Build. Grow.
               </span>
             </div>
@@ -82,7 +82,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
                 id="btn-hero-primary"
                 to="/contact"
                 onClick={onStartProject}
-                className="inline-flex items-center justify-center gap-3 bg-[#F5A623] hover:bg-[#e0951b] text-[#172222] font-bold text-base px-8 py-4 rounded-full transition-all duration-200 transform hover:-translate-y-1 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#F5A623]/40"
+                className="inline-flex items-center justify-center gap-3 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-base px-8 py-4 rounded-full transition-all duration-200 transform hover:-translate-y-1 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#60A5FA]/40"
               >
                 <span>Start Your Project</span>
                 <ArrowRight className="w-5 h-5" />
@@ -101,19 +101,19 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
             {/* Small Trust-Oriented Info */}
             <div className="pt-6 border-t border-white/15 w-full flex flex-wrap items-center gap-y-2 gap-x-6 text-xs sm:text-sm text-white/75 font-medium">
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#F5A623]" />
+                <CheckCircle2 className="w-4 h-4 text-[#60A5FA]" />
                 <span>Web Design</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#F5A623]" />
+                <CheckCircle2 className="w-4 h-4 text-[#60A5FA]" />
                 <span>Creative Design</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#F5A623]" />
+                <CheckCircle2 className="w-4 h-4 text-[#60A5FA]" />
                 <span>Content & SEO</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#F5A623]" />
+                <CheckCircle2 className="w-4 h-4 text-[#60A5FA]" />
                 <span>AI Solutions</span>
               </div>
             </div>
@@ -122,10 +122,10 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
           {/* Right Column: Visual Showcase & Floating Glass Cards */}
           <div className="lg:col-span-5 relative flex items-center justify-center">
             {/* Outer Glow Halo */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#0B706A]/40 to-[#F5A623]/20 rounded-3xl blur-2xl transform scale-95" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#1769E0]/40 to-[#60A5FA]/20 rounded-3xl blur-2xl transform scale-95" />
 
             {/* Main Visual Container */}
-            <div className="relative w-full max-w-md lg:max-w-none rounded-3xl overflow-hidden border-2 border-white/20 shadow-2xl bg-[#064946]/40 backdrop-blur-sm">
+            <div className="relative w-full max-w-md lg:max-w-none rounded-3xl overflow-hidden border-2 border-white/20 shadow-2xl bg-[#0B2D66]/40 backdrop-blur-sm">
               <img
                 src={ASSETS.heroFreelancer}
                 alt="Mahnoor Digital Solution Freelancer in modern design studio"
@@ -136,12 +136,12 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
               />
 
               {/* Bottom Subtle Overlay Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#033B39]/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#06142E]/80 via-transparent to-transparent pointer-events-none" />
 
               {/* In-Frame Brand Badge */}
-              <div className="absolute bottom-4 left-4 right-4 bg-[#033B39]/85 backdrop-blur-md border border-white/20 p-3.5 rounded-2xl flex items-center justify-between text-white">
+              <div className="absolute bottom-4 left-4 right-4 bg-[#06142E]/85 backdrop-blur-md border border-white/20 p-3.5 rounded-2xl flex items-center justify-between text-white">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#F5A623]/20 border border-[#F5A623]/40 flex items-center justify-center text-[#F5A623]">
+                  <div className="w-9 h-9 rounded-xl bg-[#60A5FA]/20 border border-[#60A5FA]/40 flex items-center justify-center text-[#60A5FA]">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
@@ -153,15 +153,15 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
                     </p>
                   </div>
                 </div>
-                <span className="text-xs bg-[#0B706A] text-white px-2.5 py-1 rounded-full font-semibold">
+                <span className="text-xs bg-[#1769E0] text-white px-2.5 py-1 rounded-full font-semibold">
                   Active
                 </span>
               </div>
             </div>
 
             {/* Floating Glass UI Element 1: WordPress & Elementor */}
-            <div className="hidden sm:flex absolute -top-5 -left-6 bg-[#033B39]/90 border border-white/20 backdrop-blur-md rounded-2xl p-3 shadow-xl items-center gap-3 text-white transform -rotate-1 hover:rotate-0 transition-transform duration-300">
-              <div className="w-8 h-8 rounded-lg bg-[#075B57] flex items-center justify-center text-[#F5A623]">
+            <div className="hidden sm:flex absolute -top-5 -left-6 bg-[#06142E]/90 border border-white/20 backdrop-blur-md rounded-2xl p-3 shadow-xl items-center gap-3 text-white transform -rotate-1 hover:rotate-0 transition-transform duration-300">
+              <div className="w-8 h-8 rounded-lg bg-[#123F91] flex items-center justify-center text-[#60A5FA]">
                 <Layers className="w-4 h-4" />
               </div>
               <div className="text-left pr-2">
@@ -171,8 +171,8 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreServices })
             </div>
 
             {/* Floating Glass UI Element 2: AI-Powered Workflows */}
-            <div className="hidden sm:flex absolute -bottom-5 -right-4 bg-[#033B39]/90 border border-white/20 backdrop-blur-md rounded-2xl p-3 shadow-xl items-center gap-3 text-white transform rotate-1 hover:rotate-0 transition-transform duration-300">
-              <div className="w-8 h-8 rounded-lg bg-[#F5A623] flex items-center justify-center text-[#172222]">
+            <div className="hidden sm:flex absolute -bottom-5 -right-4 bg-[#06142E]/90 border border-white/20 backdrop-blur-md rounded-2xl p-3 shadow-xl items-center gap-3 text-white transform rotate-1 hover:rotate-0 transition-transform duration-300">
+              <div className="w-8 h-8 rounded-lg bg-[#60A5FA] flex items-center justify-center text-[#172222]">
                 <Wand2 className="w-4 h-4" />
               </div>
               <div className="text-left pr-2">

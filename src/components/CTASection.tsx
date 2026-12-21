@@ -21,21 +21,21 @@ export const CTASection: React.FC<CTASectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           id="cta-banner"
-          className="relative bg-gradient-to-br from-[#033B39] via-[#064946] to-[#075B57] text-white rounded-[32px] sm:rounded-[44px] px-6 sm:px-12 py-16 sm:py-20 overflow-hidden shadow-2xl"
+          className="relative bg-gradient-to-br from-[#06142E] via-[#0B2D66] to-[#123F91] text-white rounded-[32px] sm:rounded-[44px] px-6 sm:px-12 py-16 sm:py-20 overflow-hidden shadow-2xl"
         >
           {/* Decorative ambient blurred orbs */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#0B706A]/40 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#F5A623]/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#1769E0]/40 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#60A5FA]/20 rounded-full blur-3xl pointer-events-none" />
 
           {/* Decorative Star Icon */}
-          <div className="absolute top-8 right-10 text-[#F5A623]/30 pointer-events-none">
+          <div className="absolute top-8 right-10 text-[#60A5FA]/30 pointer-events-none">
             <Sparkles className="w-10 h-10" />
           </div>
 
           <div className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
+              <span className="w-2 h-2 rounded-full bg-[#60A5FA]" />
               <span>Available for New Projects</span>
             </div>
 
@@ -55,7 +55,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
                 id="btn-cta-start-project"
                 to="/contact"
                 onClick={onStartProject}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#F5A623] hover:bg-[#e0951b] text-[#172222] font-bold text-base px-9 py-4 rounded-full transition-all duration-200 transform hover:-translate-y-1 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#F5A623]/40"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-base px-9 py-4 rounded-full transition-all duration-200 transform hover:-translate-y-1 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#60A5FA]/40"
               >
                 <span>Start a Project</span>
                 <ArrowRight className="w-5 h-5" />
@@ -73,7 +73,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
 
             {/* Guarantee footnote */}
             <div className="mt-8 text-xs text-white/70">
-              {SITE_CONFIG.responseGuarantee} • Clear project roadmap • No obligations
+              Clear project scope • Agreed timeline • No obligation to proceed
             </div>
           </div>
         </div>

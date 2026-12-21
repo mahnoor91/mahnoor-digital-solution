@@ -66,15 +66,15 @@ export const SkillsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-[#172222]">
       {/* Page Hero Header */}
-      <section className="bg-gradient-to-b from-[#033B39] via-[#064946] to-[#075B57] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#F5A623]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#0B706A]/30 rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-36 pb-20 md:pt-44 md:pb-24 curved-bottom relative overflow-hidden">
+        <div className="absolute top-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <Link to="/" className="hover:text-[#F5A623] transition-colors">Home</Link>
+            <Link to="/" className="hover:text-[#60A5FA] transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#F5A623]">Skills & Tools</span>
+            <span className="text-[#60A5FA]">Skills & Tools</span>
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
@@ -88,7 +88,7 @@ export const SkillsPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#F5A623] hover:bg-[#e0951b] text-[#172222] font-bold text-sm px-7 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
+              className="inline-flex items-center gap-2 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-sm px-7 py-3.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-lg"
             >
               <span>Start a Project With This Tech Stack</span>
               <ArrowRight className="w-4 h-4" />
@@ -107,11 +107,11 @@ export const SkillsPage: React.FC = () => {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#064946]/10 text-[#064946] text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
-              <Sparkles className="w-4 h-4 text-[#F5A623]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B2D66]/10 text-[#0B2D66] text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
+              <Sparkles className="w-4 h-4 text-[#60A5FA]" />
               <span>Dedicated Tool Cards</span>
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#033B39] tracking-tight mb-4">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#06142E] tracking-tight mb-4">
               The Tools & Software I Command Daily
             </h2>
             <p className="text-sm sm:text-base text-[#526060]">
@@ -120,7 +120,7 @@ export const SkillsPage: React.FC = () => {
           </div>
 
           {/* Filter Bar & Search */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-10 border-b border-[#0B706A]/15">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-10 border-b border-[#1769E0]/15">
             <div className="flex flex-wrap items-center gap-2">
               {toolCategories.map((cat) => (
                 <button
@@ -129,8 +129,8 @@ export const SkillsPage: React.FC = () => {
                   onClick={() => setActiveToolCategory(cat.id)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
                     activeToolCategory === cat.id
-                      ? 'bg-[#064946] text-white shadow-md'
-                      : 'bg-[#F4F9F8] text-[#526060] hover:bg-[#E8F3F1] hover:text-[#064946]'
+                      ? 'bg-[#0B2D66] text-white shadow-md'
+                      : 'bg-[#F3F6FB] text-[#526060] hover:bg-[#E8F3F1] hover:text-[#0B2D66]'
                   }`}
                 >
                   {cat.label}
@@ -145,7 +145,7 @@ export const SkillsPage: React.FC = () => {
                 value={toolSearch}
                 onChange={(e) => setToolSearch(e.target.value)}
                 placeholder="Search tools & models..."
-                className="w-full pl-10 pr-4 py-2 rounded-full bg-[#F4F9F8] border border-[#0B706A]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B706A]"
+                className="w-full pl-10 pr-4 py-2 rounded-full bg-[#F3F6FB] border border-[#1769E0]/20 text-xs sm:text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#1769E0]"
               />
             </div>
           </div>
@@ -155,21 +155,21 @@ export const SkillsPage: React.FC = () => {
             {filteredTools.map((tool) => (
               <div
                 key={tool.name}
-                className="bg-[#F8FBFA] rounded-3xl p-6 border border-[#0B706A]/15 hover:border-[#0B706A]/40 transition-all duration-200 hover:shadow-lg flex flex-col justify-between group"
+                className="bg-[#F8FBFA] rounded-3xl p-6 border border-[#1769E0]/15 hover:border-[#1769E0]/40 transition-all duration-200 hover:shadow-lg flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#064946]/10 text-[#064946]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0B2D66]/10 text-[#0B2D66]">
                       {tool.badge}
                     </span>
-                    <span className="w-2 h-2 rounded-full bg-[#F5A623] group-hover:scale-125 transition-transform" />
+                    <span className="w-2 h-2 rounded-full bg-[#60A5FA] group-hover:scale-125 transition-transform" />
                   </div>
 
-                  <h3 className="font-display font-bold text-xl text-[#033B39] mb-1 group-hover:text-[#064946] transition-colors">
+                  <h3 className="font-display font-bold text-xl text-[#06142E] mb-1 group-hover:text-[#0B2D66] transition-colors">
                     {tool.name}
                   </h3>
 
-                  <div className="text-xs font-semibold text-[#0B706A] mb-3">
+                  <div className="text-xs font-semibold text-[#1769E0] mb-3">
                     {tool.role}
                   </div>
 
@@ -178,9 +178,9 @@ export const SkillsPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#0B706A]/10 text-[11px] font-semibold text-[#064946] flex items-center justify-between">
+                <div className="pt-3 border-t border-[#1769E0]/10 text-[11px] font-semibold text-[#0B2D66] flex items-center justify-between">
                   <span>Production Ready</span>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0B706A]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1769E0]" />
                 </div>
               </div>
             ))}
@@ -189,13 +189,13 @@ export const SkillsPage: React.FC = () => {
       </section>
 
       {/* Structured Professional Skill Matrices */}
-      <section className="py-20 bg-[#F4F9F8] border-y border-[#0B706A]/15">
+      <section className="py-20 bg-[#F3F6FB] border-y border-[#1769E0]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#064946]/10 text-[#064946] text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B2D66]/10 text-[#0B2D66] text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
               <span>Skill Matrix</span>
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#033B39] tracking-tight mb-4">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#06142E] tracking-tight mb-4">
               Core Competencies Grouped by Domain
             </h2>
             <p className="text-sm sm:text-base text-[#526060]">
@@ -209,14 +209,14 @@ export const SkillsPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-3xl p-8 border border-[#0B706A]/15 shadow-sm"
+                  className="bg-white rounded-3xl p-8 border border-[#1769E0]/15 shadow-sm"
                 >
-                  <div className="flex items-center gap-4 mb-4 pb-4 border-b border-[#0B706A]/10">
-                    <div className="w-12 h-12 rounded-2xl bg-[#064946] text-[#F5A623] flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-4 mb-4 pb-4 border-b border-[#1769E0]/10">
+                    <div className="w-12 h-12 rounded-2xl bg-[#0B2D66] text-[#60A5FA] flex items-center justify-center shrink-0">
                       <IconComponent className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-xl text-[#033B39]">
+                      <h3 className="font-display font-bold text-xl text-[#06142E]">
                         {cat.title}
                       </h3>
                       <p className="text-xs text-[#526060]">
@@ -229,17 +229,17 @@ export const SkillsPage: React.FC = () => {
                     {cat.skills.map((skill, sIdx) => (
                       <div
                         key={sIdx}
-                        className="p-3.5 rounded-2xl bg-[#F8FBFA] border border-[#0B706A]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                        className="p-3.5 rounded-2xl bg-[#F8FBFA] border border-[#1769E0]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                       >
                         <div>
-                          <div className="font-bold text-xs sm:text-sm text-[#033B39]">
+                          <div className="font-bold text-xs sm:text-sm text-[#06142E]">
                             {skill.name}
                           </div>
                           <div className="text-[11px] text-[#526060]">
                             {skill.description}
                           </div>
                         </div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#064946] text-[#F5A623] self-start sm:self-center shrink-0">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0B2D66] text-[#60A5FA] self-start sm:self-center shrink-0">
                           {skill.level}
                         </span>
                       </div>
@@ -255,10 +255,10 @@ export const SkillsPage: React.FC = () => {
       {/* Human-In-The-Loop Quality & Ethics Standard */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-[#064946] to-[#033B39] rounded-3xl sm:rounded-[36px] p-8 sm:p-14 text-white shadow-xl relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#0B2D66] to-[#06142E] rounded-3xl sm:rounded-[36px] p-8 sm:p-14 text-white shadow-xl relative overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold uppercase tracking-wider text-[#F5A623] mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold uppercase tracking-wider text-[#60A5FA] mb-4">
                   <ShieldCheck className="w-4 h-4" />
                   <span>The Mahnoor Quality Standard</span>
                 </div>
@@ -270,37 +270,37 @@ export const SkillsPage: React.FC = () => {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-white/90">
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
                     <span><strong>Manual Code & Layout QA:</strong> Verifying responsiveness on actual physical devices.</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
                     <span><strong>Fact-Checked Editorial Content:</strong> Eliminating generic AI hallucinations or clichés.</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
                     <span><strong>Original Brand Identity:</strong> Ensuring your business stands apart from competitors.</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
                     <span><strong>Ethical AI Use:</strong> Respecting copyright, privacy, and licensed assets at all times.</span>
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 bg-white/10 rounded-3xl border border-white/15 text-center">
-                <div className="w-16 h-16 rounded-full bg-[#F5A623] text-[#172222] flex items-center justify-center font-bold text-2xl mb-4 shadow-lg">
-                  100%
+                <div className="w-16 h-16 rounded-full bg-[#60A5FA] text-[#172222] flex items-center justify-center font-bold text-2xl mb-4 shadow-lg">
+                  MDS
                 </div>
                 <div className="font-display font-bold text-lg text-white mb-1">
                   Human-Crafted Polish
                 </div>
                 <p className="text-xs text-white/70 mb-6">
-                  No automated dumps. Every asset is delivered ready for client presentation.
+                  AI-assisted where useful; reviewed and refined before delivery.
                 </p>
                 <Link
                   to="/contact"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#F5A623] hover:bg-[#e0951b] text-[#172222] font-bold text-xs py-3 px-4 rounded-xl transition-all shadow"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#60A5FA] hover:bg-[#3B82F6] text-[#172222] font-bold text-xs py-3 px-4 rounded-xl transition-all shadow"
                 >
                   <span>Inquire for Your Brand</span>
                   <ArrowRight className="w-3.5 h-3.5" />

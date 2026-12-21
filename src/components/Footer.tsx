@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
 
   return (
     <>
-      <footer id="main-footer" className="bg-[#033B39] text-white pt-16 pb-12 border-t border-[#0B706A]/30">
+      <footer id="main-footer" className="bg-[#06142E] text-white pt-16 pb-12 border-t border-[#1769E0]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Top Footer Grid */}
@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
                 <BrandLogo variant="light" size="md" />
               </Link>
 
-              <div className="text-xs sm:text-sm font-semibold text-[#F5A623] tracking-wide mb-3">
+              <div className="text-xs sm:text-sm font-semibold text-[#60A5FA] tracking-wide mb-3">
                 {SITE_CONFIG.tagline}
               </div>
 
@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
                   Direct Contact:{' '}
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="text-white hover:text-[#F5A623] underline transition-colors"
+                    className="text-white hover:text-[#60A5FA] underline transition-colors"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
                   <li key={link.name}>
                     <Link
                       to={link.path}
-                      className="hover:text-[#F5A623] transition-colors inline-flex items-center gap-1.5 hover:translate-x-0.5 transform duration-150"
+                      className="hover:text-[#60A5FA] transition-colors inline-flex items-center gap-1.5 hover:translate-x-0.5 transform duration-150"
                     >
                       <span>{link.name}</span>
                     </Link>
@@ -109,7 +109,7 @@ export const Footer: React.FC = () => {
                   </a>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#F5A623] hover:text-[#172222] transition-colors flex items-center justify-center text-white"
+                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#60A5FA] hover:text-[#172222] transition-colors flex items-center justify-center text-white"
                     aria-label="Email"
                     title="Email"
                   >
@@ -123,7 +123,7 @@ export const Footer: React.FC = () => {
                   type="button"
                   id="btn-footer-back-to-top"
                   onClick={scrollToTop}
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-[#F5A623] transition-colors py-2"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-[#60A5FA] transition-colors py-2"
                 >
                   <span>Back to top</span>
                   <ArrowUp className="w-4 h-4" />

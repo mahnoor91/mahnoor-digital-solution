@@ -4,73 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Polyfill and guard for window.fetch setter in iframe & extension environments -->
-    <script>
-      (function() {
-        try {
-          var originalFetch = typeof window !== 'undefined' && window.fetch ? window.fetch.bind(window) : null;
-          var _fetchHandler = originalFetch;
-
-          // Define getter and setter on window so scripts assigning window.fetch do not throw
-          try {
-            Object.defineProperty(window, 'fetch', {
-              configurable: true,
-              enumerable: true,
-              get: function() {
-                return _fetchHandler;
-              },
-              set: function(fn) {
-                _fetchHandler = fn;
-              }
-            });
-          } catch (e1) {}
-
-          // Also patch Window.prototype if configurable
-          try {
-            if (typeof Window !== 'undefined' && Window.prototype) {
-              var desc = Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');
-              if (desc && !desc.set && desc.configurable) {
-                Object.defineProperty(Window.prototype, 'fetch', {
-                  configurable: true,
-                  enumerable: true,
-                  get: function() {
-                    return _fetchHandler;
-                  },
-                  set: function(fn) {
-                    _fetchHandler = fn;
-                  }
-                });
-              }
-            }
-          } catch (e2) {}
-        } catch (e) {}
-
-        // Suppress any non-critical getter error from external wrappers
-        window.addEventListener('error', function(event) {
-          if (event && event.message && event.message.indexOf('Cannot set property fetch') !== -1) {
-            if (typeof event.stopImmediatePropagation === 'function') {
-              event.stopImmediatePropagation();
-            }
-            if (typeof event.preventDefault === 'function') {
-              event.preventDefault();
-            }
-            return true;
-          }
-        }, true);
-      })();
-    </script>
-
     <title>Mahnoor Digital Solution – Freelance WordPress, Canva & AI Solutions</title>
     <meta name="description" content="Hire Mahnoor Naaz (Mahnoor Digital Solution) for bespoke WordPress & Elementor web design, Canva branding templates, SEO content writing, and AI-accelerated digital solutions." />
     <meta name="keywords" content="Mahnoor Digital Solution, Mahnoor Naaz, freelance web designer, WordPress developer, Elementor expert, Canva graphic designer, SEO content writer, hire freelancer Pakistan, remote website developer, business websites, WooCommerce store, AI workflows" />
     <meta name="author" content="Mahnoor Naaz" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="theme-color" content="#033B39" />
+    <meta name="theme-color" content="#0B2D66" />
 
     <link rel="canonical" href="https://mahnoor-digital-solution.netlify.app/" />
 
-    <!-- <MDS> Brand Logo Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23033B39'/%3E%3Cpath d='M26 36 L15 50 L26 64' stroke='%23F5A623' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M74 36 L85 50 L74 64' stroke='%23F5A623' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ctext x='50' y='57' font-family='system-ui, -apple-system, sans-serif' font-weight='900' font-size='22' fill='%23FFFFFF' text-anchor='middle'%3EMDS%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" type="image/webp" href="/mds-logo.webp" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="business.business" />
@@ -78,11 +21,8 @@
     <meta property="og:title" content="Mahnoor Digital Solution – Freelance Web Design, Canva & AI Solutions" />
     <meta property="og:description" content="Professional freelance web design, WordPress development, Canva graphics, content creation, and AI-powered digital solutions for modern businesses worldwide." />
     <meta property="og:locale" content="en_US" />
-    <!-- TODO: same real domain as the canonical tag above -->
     <meta property="og:url" content="https://mahnoor-digital-solution.netlify.app/" />
-    <!-- TODO: replace with a real 1200x630 preview image hosted at your domain
-         (e.g. /assets/og-preview.jpg) once deployed, so WhatsApp/LinkedIn
-         link shares show a picture instead of a blank card. -->
+    <!-- Social preview image is included in /public/og-preview.jpg. -->
     <meta property="og:image" content="https://mahnoor-digital-solution.netlify.app/og-preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -153,7 +93,7 @@
                 "itemOffered": {
                   "@type": "Service",
                   "name": "WordPress Website Design",
-                  "description": "Bespoke, high-converting WordPress & Elementor website design delivered in 3-7 days."
+                  "description": "Custom WordPress and Elementor website design tailored to each business project."
                 }
               },
               {
@@ -184,7 +124,7 @@
               "name": "How fast can Mahnoor Digital Solution deliver a WordPress website?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Most WordPress websites and Canva template packs are delivered in 3 to 7 business days with rapid revision cycles."
+                "text": "Project timelines are confirmed after reviewing the scope, required content and functionality."
               }
             },
             {
@@ -201,23 +141,23 @@
     }
     </script>
   </head>
-  <body class="bg-[#F7F7F2] text-[#172222] font-sans antialiased selection:bg-[#F5A623]/25 selection:text-[#064946]">
-    <!-- Google Website Translator Global Container -->
-    <div id="google_translate_element" style="display:none"></div>
-    <script type="text/javascript">
-      window.googleTranslateElementInit = function() {
-        if (window.google && window.google.translate) {
-          try {
-            new window.google.translate.TranslateElement({
-              pageLanguage: 'en',
-              autoDisplay: false
-            }, 'google_translate_element');
-          } catch (e) {}
-        }
-      };
-    </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
-
+  <body class="bg-[#F3F6FB] text-[#172222] font-sans antialiased selection:bg-[#60A5FA]/25 selection:text-[#0B2D66]">
+    <!-- Netlify form declarations: required for static detection of React submissions. -->
+    <form name="mds-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="mds-contact" />
+      <input name="clientName" /><input name="email" /><input name="phone" />
+      <input name="whatsapp" /><input name="service" /><input name="budget" />
+      <input name="preferredDateTime" /><input name="sourcePage" /><textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+    <form name="mds-client-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="mds-client-request" />
+      <input name="clientName" /><input name="email" /><input name="phone" />
+      <input name="whatsapp" /><input name="company" /><input name="existingWebsite" />
+      <input name="service" /><input name="budget" /><input name="timeline" />
+      <input name="preferredDateTime" /><input name="sourcePage" /><textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

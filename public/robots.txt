@@ -8,4 +8,4 @@ Disallow: /hunter
 Disallow: /api/
 
 # TODO: replace with your real live domain once deployed.
-Sitemap: https://videowatermarkremoval87.github.io/Mahnoor-Digital-Solution-/sitemap.xml
+Sitemap: https://mahnoor-digital-solution.netlify.app/sitemap.xml

@@ -18,13 +18,12 @@ import {
 import { SITE_CONFIG, SERVICES } from '../config/portfolioData';
 import { buildWhatsAppUrl } from '../config/portfolioData';
 import { usePageSEO } from '../hooks/usePageSEO';
-import { WEB3FORMS_KEY } from '../config/portfolioData';
 
 export const ClientRequestPage: React.FC = () => {
 
   usePageSEO(
     'Request a Project — Submit Your Brief | Mahnoor Digital Solution',
-    'Submit your project details (service, budget, timeline) and get a tailored quote from Mahnoor Digital Solution within 2 business hours.'
+    'Share your project details, preferred timeline and budget to request a tailored proposal from Mahnoor Digital Solution.'
   );
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service') || '';
@@ -122,33 +121,29 @@ export const ClientRequestPage: React.FC = () => {
         .filter(Boolean)
         .join('\n\n');
 
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const fields = {
+        'form-name': 'mds-client-request',
+        'bot-field': '',
+        clientName: clientName.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        whatsapp: phone.trim(),
+        company,
+        existingWebsite,
+        service: selectedService,
+        budget,
+        timeline,
+        preferredDateTime: preferredDateTime.trim(),
+        message: fullMessage,
+        sourcePage: '/client-request',
+      };
+      const response = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          clientName: clientName.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          whatsapp: phone.trim(),
-          service: selectedService,
-          budget,
-          message: fullMessage,
-          preferredDateTime: preferredDateTime.trim(),
-          sourcePage: '/client-request',
-        }),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(fields).toString(),
       });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.error || data.message || 'Failed to submit client request. Please try again.');
-      }
-
-      setSubmittedInquiryId(data.inquiry?.id || `REQ-${Date.now().toString().slice(-6)}`);
-      if (data.ownerWhatsAppUrl) {
-        setOwnerWhatsAppLink(data.ownerWhatsAppUrl);
-      }
+      if (!response.ok) throw new Error('Request could not be sent. Please try again or contact us by email.');
+      setSubmittedInquiryId(`REQ-${Date.now().toString().slice(-6)}`);
       setIsSuccess(true);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -172,15 +167,15 @@ export const ClientRequestPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7F7F2] text-[#172222]">
       {/* Hero Header */}
-      <section className="bg-gradient-to-b from-[#033B39] via-[#064946] to-[#075B57] text-white pt-36 pb-20 md:pt-44 md:pb-24 relative overflow-hidden">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#F5A623]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#0B706A]/30 rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-gradient-to-b from-[#06142E] via-[#0B2D66] to-[#123F91] text-white pt-36 pb-20 md:pt-44 md:pb-24 relative overflow-hidden">
+        <div className="absolute top-10 right-10 w-96 h-96 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#1769E0]/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <Link to="/" className="hover:text-[#F5A623] transition-colors">Home</Link>
+            <Link to="/" className="hover:text-[#60A5FA] transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#F5A623]">Client Action & Project Brief</span>
+            <span className="text-[#60A5FA]">Client Action & Project Brief</span>
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
@@ -188,20 +183,20 @@ export const ClientRequestPage: React.FC = () => {
           </h1>
 
           <p className="text-base sm:text-xl text-white/85 max-w-2xl font-normal leading-relaxed mb-8">
-            Tell me about your business goals, target deliverables, and timeline. I review every submission personally and respond with a structured action roadmap within 2 hours.
+            Tell me about your business goals, target deliverables, and timeline. I review each submission and follow up to discuss scope, requirements and next steps.
           </p>
 
           <div className="flex flex-wrap items-center gap-6 text-xs sm:text-sm text-white/80">
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#F5A623]" />
-              <span>Rapid 2-Hour Response</span>
+              <Clock className="w-4 h-4 text-[#60A5FA]" />
+              <span>Personal Project Review</span>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#F5A623]" />
-              <span>Direct Studio Contract & NDA Protected</span>
+              <ShieldCheck className="w-4 h-4 text-[#60A5FA]" />
+              <span>Clear Project Communication</span>
             </div>
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#F5A623]" />
+              <Sparkles className="w-4 h-4 text-[#60A5FA]" />
               <span>Zero-Obligation Project Assessment</span>
             </div>
           </div>
@@ -214,14 +209,14 @@ export const ClientRequestPage: React.FC = () => {
           
           {/* Form Container */}
           <div className="lg:col-span-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#0B706A]/15 shadow-xl relative overflow-hidden">
-              <div className="flex items-center justify-between pb-6 border-b border-[#0B706A]/10 mb-8">
+            <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#1769E0]/15 shadow-xl relative overflow-hidden">
+              <div className="flex items-center justify-between pb-6 border-b border-[#1769E0]/10 mb-8">
                 <div>
-                  <h2 className="font-display font-bold text-2xl text-[#033B39]">
+                  <h2 className="font-display font-bold text-2xl text-[#06142E]">
                     Client Project Brief Form
                   </h2>
                   <p className="text-xs sm:text-sm text-[#526060] mt-1">
-                    Fill out the fields below. All requests trigger an instant notification to the studio lead.
+                    Fill out the fields below. Your request will be submitted securely through the website form.
                   </p>
                 </div>
                 <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
@@ -237,31 +232,31 @@ export const ClientRequestPage: React.FC = () => {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
 
-                  <h3 className="font-display font-bold text-2xl text-[#033B39] mb-3">
+                  <h3 className="font-display font-bold text-2xl text-[#06142E] mb-3">
                     Your Project Request Has Been Dispatched!
                   </h3>
 
                   <p className="text-sm text-[#344040] max-w-md mx-auto leading-relaxed mb-6">
-                    Thank you, <span className="font-bold text-[#064946]">{clientName}</span>. Your brief for{' '}
-                    <span className="font-semibold text-[#0B706A]">{selectedService}</span> is logged in the studio database (Ref: <span className="font-mono font-bold text-[#172222]">{submittedInquiryId}</span>).
+                    Thank you, <span className="font-bold text-[#0B2D66]">{clientName}</span>. Your brief for{' '}
+                    <span className="font-semibold text-[#1769E0]">{selectedService}</span> is logged in the studio database (Ref: <span className="font-mono font-bold text-[#172222]">{submittedInquiryId}</span>).
                   </p>
 
-                  <div className="bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl p-5 max-w-md mx-auto mb-8 text-left text-xs space-y-2">
+                  <div className="bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl p-5 max-w-md mx-auto mb-8 text-left text-xs space-y-2">
                     <div className="flex justify-between">
                       <span className="text-[#526060]">Client Contact:</span>
-                      <span className="font-semibold text-[#033B39]">{email}</span>
+                      <span className="font-semibold text-[#06142E]">{email}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-[#526060]">Selected Service:</span>
-                      <span className="font-semibold text-[#064946]">{selectedService}</span>
+                      <span className="font-semibold text-[#0B2D66]">{selectedService}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-[#526060]">Estimated Budget:</span>
-                      <span className="font-semibold text-[#033B39]">{budget}</span>
+                      <span className="font-semibold text-[#06142E]">{budget}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#526060]">Response Guarantee:</span>
-                      <span className="font-semibold text-emerald-700">Within 2 Business Hours</span>
+                      <span className="text-[#526060]">Follow-up:</span>
+                      <span className="font-semibold text-emerald-700">After reviewing your request</span>
                     </div>
                   </div>
 
@@ -300,14 +295,14 @@ export const ClientRequestPage: React.FC = () => {
 
                   {/* Step 1: Service Selection */}
                   <div>
-                    <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
-                      منتخب کردہ سروس: Client interested in: <span className="text-[#0B706A] font-extrabold">{selectedService}</span> * (لازمی / Mandatory)
+                    <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
+                      منتخب کردہ سروس: Client interested in: <span className="text-[#1769E0] font-extrabold">{selectedService}</span> * (لازمی / Mandatory)
                     </label>
                     <select
                       value={selectedService}
                       required
                       onChange={(e) => setSelectedService(e.target.value)}
-                      className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl px-4 py-3.5 text-sm font-medium text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all"
+                      className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl px-4 py-3.5 text-sm font-medium text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all"
                     >
                       {SERVICES.map((s) => (
                         <option key={s.id} value={s.title}>
@@ -320,7 +315,7 @@ export const ClientRequestPage: React.FC = () => {
                   {/* Step 2: Contact Details */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                         Client کا نام (Full Name) * لازمی
                       </label>
                       <input
@@ -329,12 +324,12 @@ export const ClientRequestPage: React.FC = () => {
                         placeholder="e.g. Sarah Jenkins"
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
-                        className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all"
+                        className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                         Email ایڈریس (Business Email) * لازمی
                       </label>
                       <input
@@ -343,14 +338,14 @@ export const ClientRequestPage: React.FC = () => {
                         placeholder="sarah@yourcompany.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all"
+                        className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                         فون / WhatsApp نمبر (with Country Code) * لازمی
                       </label>
                       <input
@@ -361,15 +356,15 @@ export const ClientRequestPage: React.FC = () => {
                         placeholder="+971 50 123 4567 or +1 (555) 000-0000"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all"
+                        className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all"
                       />
-                      <p className="mt-1 text-[10px] text-[#064946]/60">
+                      <p className="mt-1 text-[10px] text-[#0B2D66]/60">
                         Country code required — we work with international clients. (+ کے ساتھ country code لازمی ہے)
                       </p>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                         تاریخ اور وقت (Preferred Date & Time) * لازمی
                       </label>
                       <input
@@ -377,7 +372,7 @@ export const ClientRequestPage: React.FC = () => {
                         required
                         value={preferredDateTime}
                         onChange={(e) => setPreferredDateTime(e.target.value)}
-                        className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl px-4 py-3 text-sm font-medium text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all"
+                        className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl px-4 py-3 text-sm font-medium text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all"
                       />
                     </div>
                   </div>
@@ -385,7 +380,7 @@ export const ClientRequestPage: React.FC = () => {
                   {/* Company and Existing Website */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                         Company / Brand Name
                       </label>
                       <input
@@ -393,12 +388,12 @@ export const ClientRequestPage: React.FC = () => {
                         placeholder="e.g. Apex Dental or Solace Boutique"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
-                        className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all"
+                        className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                         Existing Website Link (if any)
                       </label>
                       <input
@@ -406,7 +401,7 @@ export const ClientRequestPage: React.FC = () => {
                         placeholder="https://yourwebsite.com"
                         value={existingWebsite}
                         onChange={(e) => setExistingWebsite(e.target.value)}
-                        className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all"
+                        className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl px-4 py-3.5 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all"
                       />
                     </div>
                   </div>
@@ -414,13 +409,13 @@ export const ClientRequestPage: React.FC = () => {
                   {/* Budget & Timeline */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                         Estimated Budget Range
                       </label>
                       <select
                         value={budget}
                         onChange={(e) => setBudget(e.target.value)}
-                        className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl px-4 py-3.5 text-sm font-medium text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all"
+                        className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl px-4 py-3.5 text-sm font-medium text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all"
                       >
                         {budgetOptions.map((opt) => (
                           <option key={opt} value={opt}>
@@ -431,13 +426,13 @@ export const ClientRequestPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                         Target Timeline
                       </label>
                       <select
                         value={timeline}
                         onChange={(e) => setTimeline(e.target.value)}
-                        className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl px-4 py-3.5 text-sm font-medium text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all"
+                        className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl px-4 py-3.5 text-sm font-medium text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all"
                       >
                         {timelineOptions.map((opt) => (
                           <option key={opt} value={opt}>
@@ -450,7 +445,7 @@ export const ClientRequestPage: React.FC = () => {
 
                   {/* Project Scope Description */}
                   <div>
-                    <label className="block text-xs font-bold text-[#064946] uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-[#0B2D66] uppercase tracking-wider mb-2">
                       میسج / پروجیکٹ کی تفصیل (Message / Project Details & Requirements) * لازمی
                     </label>
                     <textarea
@@ -459,7 +454,7 @@ export const ClientRequestPage: React.FC = () => {
                       placeholder="Please share what you are looking to build or improve (e.g. number of pages, current issues with speed or layout, branding guidelines, or specific functionality like WooCommerce or appointment booking)..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full bg-[#F8FBFA] border border-[#0B706A]/20 rounded-2xl p-4 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#064946] focus:border-transparent transition-all leading-relaxed"
+                      className="w-full bg-[#F8FBFA] border border-[#1769E0]/20 rounded-2xl p-4 text-sm text-[#172222] focus:outline-none focus:ring-2 focus:ring-[#0B2D66] focus:border-transparent transition-all leading-relaxed"
                     />
                   </div>
 
@@ -468,7 +463,7 @@ export const ClientRequestPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-[#064946] hover:bg-[#033B39] disabled:bg-gray-400 text-white font-bold text-sm sm:text-base py-4 px-8 rounded-full transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg active:scale-[0.99] cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-[#0B2D66] hover:bg-[#06142E] disabled:bg-gray-400 text-white font-bold text-sm sm:text-base py-4 px-8 rounded-full transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg active:scale-[0.99] cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>
@@ -478,7 +473,7 @@ export const ClientRequestPage: React.FC = () => {
                       ) : (
                         <>
                           <span>Submit Project Request</span>
-                          <Send className="w-4 h-4 text-[#F5A623]" />
+                          <Send className="w-4 h-4 text-[#60A5FA]" />
                         </>
                       )}
                     </button>
@@ -494,8 +489,8 @@ export const ClientRequestPage: React.FC = () => {
           {/* Sidebar / Assurance Info */}
           <div className="lg:col-span-4 space-y-6">
             {/* Quick Consultation Card */}
-            <div className="bg-[#033B39] text-white rounded-3xl p-6 sm:p-8 border border-[#0B706A]/30 shadow-lg relative overflow-hidden">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#F5A623] uppercase tracking-wider mb-3">
+            <div className="bg-[#06142E] text-white rounded-3xl p-6 sm:p-8 border border-[#1769E0]/30 shadow-lg relative overflow-hidden">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#60A5FA] uppercase tracking-wider mb-3">
                 <Sparkles className="w-4 h-4" />
                 <span>Direct Studio Access</span>
               </div>
@@ -529,30 +524,30 @@ export const ClientRequestPage: React.FC = () => {
             </div>
 
             {/* What Happens Next Card */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#0B706A]/15 shadow-sm">
-              <h4 className="font-display font-bold text-base text-[#033B39] mb-4">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#1769E0]/15 shadow-sm">
+              <h4 className="font-display font-bold text-base text-[#06142E] mb-4">
                 What Happens Next?
               </h4>
 
               <div className="space-y-4 text-xs text-[#344040]">
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[#064946] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#0B2D66] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     1
                   </div>
                   <div>
-                    <span className="font-bold text-[#033B39] block mb-0.5">Brief Review</span>
+                    <span className="font-bold text-[#06142E] block mb-0.5">Brief Review</span>
                     <span className="text-[#526060] leading-snug">
-                      I review your scope, verify domain requirements, and evaluate layout needs within 2 hours.
+                      I review your scope, domain requirements and layout needs before recommending next steps.
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[#064946] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#0B2D66] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     2
                   </div>
                   <div>
-                    <span className="font-bold text-[#033B39] block mb-0.5">Roadmap & Quotation</span>
+                    <span className="font-bold text-[#06142E] block mb-0.5">Roadmap & Quotation</span>
                     <span className="text-[#526060] leading-snug">
                       You receive a transparent scope breakdown with milestones, exact pricing, and live wireframe preview.
                     </span>
@@ -560,11 +555,11 @@ export const ClientRequestPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[#064946] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#0B2D66] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     3
                   </div>
                   <div>
-                    <span className="font-bold text-[#033B39] block mb-0.5">Kickoff & Delivery</span>
+                    <span className="font-bold text-[#06142E] block mb-0.5">Kickoff & Delivery</span>
                     <span className="text-[#526060] leading-snug">
                       Upon sign-off, work commences with regular staging previews and complete video handover.
                     </span>
